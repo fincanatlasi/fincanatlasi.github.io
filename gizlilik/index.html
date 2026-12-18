@@ -16,7 +16,7 @@
 
 <main>
 <h1>Gizlilik Politikası</h1>
-<p class="meta">KVKK aydınlatma metni dahildir · Yürürlük tarihi: 10 Ekim 2026 · Son güncelleme: 13 Aralık 2026</p>
+<p class="meta">KVKK aydınlatma metni dahildir · Yürürlük tarihi: 10 Ekim 2026 · Son güncelleme: 19 Aralık 2026</p>
 
 <div class="summary">
   <strong>Kısaca</strong>
@@ -69,7 +69,7 @@
   <tr><td>Satın alma ve haklar</td><td>Satın alınan ürün, abonelik durumu, işlem kimlikleri, günlük ücretsiz hak ve izlenen ödüllü reklam kayıtları. Kart bilgilerini hiçbir zaman görmeyiz; ödemeyi Apple App Store veya Google Play alır</td><td>Mağazalar, RevenueCat, Google AdMob</td></tr>
   <tr><td>Cihaz ve teknik</td><td>Oturum açık cihazlar, bildirim anahtarı, bildirim izninin açık olup olmadığı, uygulama sürümü ve derleme numarası, hata kayıtları</td><td>Cihazın</td></tr>
   <tr><td>Mesajlar ve hatırlatmalar</td><td>Uygulama içi mesaj kutundaki duyurular ve sana özel mesajlar, okundu bilgisi, gönderilen hatırlatma bildirimlerinin kaydı (tür ve tarih)</td><td>Bizden, cihazından</td></tr>
-  <tr><td>Kullanım verisi (yalnızca izinle)</td><td>Hangi ekranların ve özelliklerin kullanıldığı gibi anonim olaylar. Fotoğraf ve yorum metni bu verilere hiçbir zaman eklenmez</td><td>Cihazın</td></tr>
+  <tr><td>Kullanım verisi (yalnızca izinle)</td><td>Hangi ekranların ve özelliklerin kullanıldığı gibi olaylar (ör. “fal tamamlandı”, “mağaza açıldı”); bunlarla birlikte Google Analytics for Firebase’in uygulamaya özel rastgele kimliği, cihaz modeli, işletim sistemi ve uygulama sürümü, dil ve yaklaşık ülke/şehir. Reklam kimliği (IDFA, Android reklam kimliği) toplanmaz. Kullanıcı adın, telefonun, e-postan, fotoğrafların ve yorum metnin bu verilere hiçbir zaman eklenmez</td><td>Cihazın</td></tr>
   <tr><td>Kayıt adımı sayaçları (kimliksiz)</td><td>Yeni yüklenen uygulamanın ilk açılış, giriş, profil ve ilk fal adımlarına ulaştığının günlük toplam sayısı; uygulamanın nereden yüklendiği (reklam, mağaza araması, paylaşım veya davet bağlantısı), platform ve uygulama sürümü. Her adım cihaz başına bir kez sayılır; sayaca kullanıcı adı, hesap, telefon, e-posta, cihaz kimliği veya IP adresi eklenmez, bu yüzden sayılar seninle ilişkilendirilemez</td><td>Cihazın</td></tr>
   <tr><td>Destek</td><td>Destek formuna yazdığın mesaj</td><td>Senden</td></tr>
 </table>
@@ -132,7 +132,8 @@
   <tr><td>Expo (650 Industries)</td><td>Bildirimlerin cihazına iletilmesi (bildirim anahtarı ve bildirim metni), uygulama güncellemelerinin dağıtımı</td><td>ABD</td></tr>
   <tr><td>RevenueCat</td><td>Satın alma ve abonelik doğrulaması</td><td>ABD</td></tr>
   <tr><td>Google AdMob</td><td>Ücretsiz kullanıcılara reklam gösterimi, ödüllü reklamın doğrulanması</td><td>ABD</td></tr>
-  <tr><td>Hata izleme ve analitik sağlayıcısı</td><td>Uygulama çökmelerinin tespiti. Analitik yalnızca izinle</td><td>AB veya ABD</td></tr>
+  <tr><td>Google Analytics for Firebase (Google)</td><td>Kullanım istatistikleri, yalnızca analitik iznini açarsan. İzin kapalıyken uygulama Google’a analitik verisi göndermez</td><td>ABD</td></tr>
+  <tr><td>Hata izleme sağlayıcısı</td><td>Uygulama çökmelerinin tespiti</td><td>AB veya ABD</td></tr>
 </table>
 </div>
 <p>
@@ -148,7 +149,8 @@
   <li><strong>El fotoğrafları:</strong> yüklendikten sonra en fazla <strong>30 gün</strong>; süre dolunca otomatik silinir. El falı rızanı geri alırsan bir saat içinde silinir. Yorum metni geçmişinde kalır.</li>
   <li><strong>Hesap verileri ve fal bilgileri:</strong> hesabın açık olduğu sürece. Fal bilgilerini Profil’den istediğin zaman değiştirebilirsin.</li>
   <li><strong>Mesaj kutusu ve hatırlatma kayıtları:</strong> hesabın açık olduğu sürece; hesabını sildiğinde birlikte silinir.</li>
-  <li><strong>Hesabını sildiğinde:</strong> profilin, fotoğrafların, yorumların, hakların, arkadaşlıkların ve paylaşımların hemen silinir.</li>
+  <li><strong>Hesabını sildiğinde:</strong> profilin, fotoğrafların, yorumların, hakların, arkadaşlıkların ve paylaşımların hemen silinir. Silme isteğini başlatıp doğrulamayı tamamlamazsan hesabın 7 gün sonra kendiliğinden silinir; bu sürede uygulamaya girip vazgeçebilirsin.</li>
+  <li><strong>Kullanım verisi (izinle):</strong> Google Analytics’te olay ayrıntıları 2 ay, kullanıcı düzeyindeki veriler en fazla 14 ay saklanır; sonra otomatik silinir. İzni geri aldığında yeni veri gönderilmez.</li>
   <li><strong>Satın alma kayıtları:</strong> kimliğinle ilişkisi kesilerek, vergi ve muhasebe mevzuatının öngördüğü süre boyunca (genellikle 10 yıl).</li>
   <li><strong>Hata kayıtları:</strong> sağlayıcıda en fazla 90 gün.</li>
 </ul>
