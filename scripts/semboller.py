@@ -210,6 +210,102 @@ def sayfa(s: dict, d: dict) -> str:
 """
 
 
+def merkez(d: dict) -> str:
+    bolumler = d["bolumler"]
+    url = f"{SITE}/semboller/"
+    n = len(d["semboller"])
+    title = "Kahve Falı Sembolleri ve Anlamları · Fincan Atlası"
+    desc = f"Telvede görülen {n} sembol ve anlamları: kuş, yol, kalp, balık, ağaç ve daha fazlası. Fincan Atlası sembol sözlüğü, eğlence amaçlı."
+    gruplar = []
+    for anahtar, bolum in bolumler.items():
+        uyeler = [s for s in d["semboller"] if s["bolum"] == anahtar]
+        if not uyeler:
+            continue
+        kartlar = "\n".join(kart(f"/semboller/{s['slug']}/", s["slug"], s["ad"], s["anlam"]) for s in uyeler)
+        gruplar.append(f'  <section>\n    <h2>{E(bolum)}</h2>\n    <div class="cards cards-wide">\n{kartlar}\n    </div>\n  </section>')
+    ld_list = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Kahve falı sembolleri",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": s["ad"], "url": f"{SITE}/semboller/{s['slug']}/"}
+            for i, s in enumerate(d["semboller"])
+        ],
+    }
+    ld_crumb = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Fincan Atlası", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": "Semboller", "item": url},
+        ],
+    }
+    grup_html = "\n".join(gruplar)
+    return f"""<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:title" content="Kahve falı sembolleri ve anlamları">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:image" content="{SITE}/assets/og_image.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="stylesheet" href="/assets/rehber.css">
+<script type="application/ld+json">{json.dumps(ld_list, ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps(ld_crumb, ensure_ascii=False)}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/assets/app_icon.png" alt="" width="32" height="32">Fincan Atlası</a>
+</header>
+
+<main>
+  <nav class="crumbs" aria-label="Sayfa yolu"><a href="/">Ana sayfa</a> › <span>Semboller</span></nav>
+
+  <h1><span class="glyph" aria-hidden="true">{svg('liste')}</span>Kahve falı sembolleri ve anlamları</h1>
+  <p class="lede">Fincan Atlası'nın telvede aradığı {n} sembol, yorumdaki bölümlerine göre. Her birinin fincanda nasıl göründüğünü ve ne anlama gelebileceğini sembolün sayfasında bulursun.</p>
+
+{grup_html}
+
+  <section class="how">
+    <h2>Fincanında hangi semboller var?</h2>
+    <p>Fincanının fotoğrafını çek; uygulama telvedeki sembolleri fotoğrafın üzerinde işaretlesin, anlamlarını oku.</p>
+    <a class="btn-primary" data-store href="{PLAY}">Fincanını uygulamada analiz et</a>
+    <div class="stores">
+      <a class="store" href="{APP_STORE}"><span class="ficon">{svg('telefon')}</span><span><small>iPhone için</small>App Store</span></a>
+      <a class="store" href="{PLAY}"><span class="ficon">{svg('telefon')}</span><span><small>Android için</small>Google Play</span></a>
+    </div>
+    <p class="note">Her gün 1 ücretsiz analiz.</p>
+  </section>
+
+  <aside class="fun">
+    <strong>Eğlence için</strong>
+    <p>Fincan Atlası eğlence ve kişisel düşünme amaçlıdır. Sağlık, hukuk, finans veya güvenlik kararlarının yerine geçmez.</p>
+  </aside>
+</main>
+
+<footer>
+  <a href="/gizlilik/">Gizlilik Politikası</a> · <a href="/kosullar/">Kullanım Koşulları</a> · <a href="/hesap-silme/">Hesap silme</a>
+  <br>&copy; 2026 Fincan Atlası
+</footer>
+<script>
+  (function () {{
+    var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (ios) document.querySelectorAll('[data-store]').forEach(function (a) {{ a.href = '{APP_STORE}'; }});
+  }})();
+</script>
+</body>
+</html>
+"""
+
+
 def sitemap_guncelle(yollar: list[str]) -> None:
     p = KOK / "sitemap.xml"
     t = p.read_text(encoding="utf-8")
@@ -238,6 +334,11 @@ def main() -> None:
         hedef.parent.mkdir(parents=True, exist_ok=True)
         hedef.write_text(sayfa(s, d), encoding="utf-8")
         yollar.append(f"/semboller/{s['slug']}/")
+        print("yazıldı:", hedef.relative_to(KOK))
+    if not a.only:
+        hedef = KOK / "semboller" / "index.html"
+        hedef.write_text(merkez(d), encoding="utf-8")
+        yollar.insert(0, "/semboller/")
         print("yazıldı:", hedef.relative_to(KOK))
     if a.sitemap:
         sitemap_guncelle(yollar)

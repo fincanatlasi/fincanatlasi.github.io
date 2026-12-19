@@ -127,6 +127,10 @@ section p, li { color: var(--cream-dim); }
 .note { font-size: 0.85rem; text-align: center; margin: 0.8rem 0 0; }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
 .link-card { background: var(--plum-light); }
+.cards-wide { grid-template-columns: repeat(2, 1fr); }
+.cards-wide .link-card { align-items: flex-start; }
+.lede { color: var(--cream-dim); margin: 0 0 0.5rem; }
+.how > p { margin-top: 0; }
 .link-card span:last-child { display: flex; flex-direction: column; line-height: 1.25; }
 .fun {
   margin-top: 2.2rem;
@@ -152,5 +156,5 @@ footer a { color: var(--cream-dim); }
 }
 @media (max-width: 420px) {
   .stores { grid-template-columns: 1fr; }
-  .cards { grid-template-columns: 1fr; }
+  .cards, .cards-wide { grid-template-columns: 1fr; }
 }
