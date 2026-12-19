@@ -23,6 +23,9 @@ PLAY = "https://play.google.com/store/apps/details?id=app.fincanatlasi"
 APP_STORE = "https://apps.apple.com/tr/app/id6816379260"
 BUGUN = date.today().isoformat()
 # Uygulama: günlük ücretsiz analiz telefonu doğrulanmış hesapta açılır (app/src/i18n/tr.ts).
+# Sembol isteği uç noktası ("fıncan mac" oturumunun Supabase fonksiyonu). Boşsa form gönderemez.
+ISTEK_UC = ""
+ISTEK_ANAHTAR = ""  # yalnız publishable (anon) anahtar; gizli anahtar asla
 UCRETSIZ_NOT = "Telefonunu doğrulayan hesaplarda her gün 1 ücretsiz analiz."
 
 E = html.escape
@@ -235,7 +238,7 @@ def merkez(d: dict) -> str:
         if not uyeler:
             continue
         kartlar = "\n".join(kart(f"/semboller/{s['slug']}/", s["slug"], s["ad"], s["anlam"]) for s in uyeler)
-        gruplar.append(f'  <section>\n    <h2>{E(bolum)}</h2>\n    <div class="cards cards-wide">\n{kartlar}\n    </div>\n  </section>')
+        gruplar.append(f'  <section data-grup>\n    <h2>{E(bolum)}</h2>\n    <div class="cards cards-wide">\n{kartlar}\n    </div>\n  </section>')
     ld_list = {
         "@context": "https://schema.org",
         "@type": "ItemList",
@@ -285,6 +288,25 @@ def merkez(d: dict) -> str:
   <h1><span class="glyph" aria-hidden="true">{svg('liste')}</span>Kahve falı sembolleri ve anlamları</h1>
   <p class="lede">Fincan Atlası sembol sözlüğündeki {n} sembol, yorumdaki bölümlerine göre. Her birinin fincanda nasıl göründüğünü ve ne anlama gelebileceğini sembolün sayfasında bulursun.</p>
 
+  <div class="ara" role="search">
+    <label for="sembol-ara">Sembol ara</label>
+    <input id="sembol-ara" type="search" placeholder="Örn. kuş, yılan, anahtar" autocomplete="off" enterkeyhint="search">
+  </div>
+
+  <div id="ara-yok" class="ara-yok" hidden>
+    <p><strong>“<span id="ara-sorgu"></span>” sözlükte yok.</strong> Aradığın sembolü bize bildir; inceleyip sözlüğe eklemeye çalışalım.</p>
+    <form id="istek-form" data-uc="{E(ISTEK_UC)}" data-anahtar="{E(ISTEK_ANAHTAR)}" novalidate>
+      <label for="istek-sembol">Sembolün adı</label>
+      <div class="istek-satir">
+        <input id="istek-sembol" name="sembol" type="text" maxlength="40" autocomplete="off" required>
+        <button type="submit" class="btn-ikincil">Bize bildir</button>
+      </div>
+      <input name="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+      <p id="istek-durum" class="istek-durum" role="status" aria-live="polite"></p>
+      <p class="istek-not">Yalnız yazdığın sembol adı gönderilir; ad, e-posta ya da başka kişisel bilgi istemiyoruz.</p>
+    </form>
+  </div>
+
 {grup_html}
 
   <section>
@@ -321,6 +343,7 @@ def merkez(d: dict) -> str:
     if (ios) document.querySelectorAll('[data-store]').forEach(function (a) {{ a.href = '{APP_STORE}'; }});
   }})();
 </script>
+<script src="/assets/sembol-ara.js" defer></script>
 </body>
 </html>
 """
