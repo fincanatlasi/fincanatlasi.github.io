@@ -177,6 +177,9 @@
   }
   .card h2 { color: var(--orange); font-size: 1.05rem; margin: 0 0 0.6rem; }
   .card p { margin: 0; color: var(--cream-dim); line-height: 1.6; }
+  .feature-link { text-decoration: none; color: inherit; align-items: center; margin-bottom: 3rem; transition: border-color 0.15s ease, transform 0.15s ease; }
+  .feature-link:hover { border-color: rgba(249,115,22,0.45); transform: translateY(-1px); }
+  .feature-link .arrow { margin-left: auto; color: var(--cream-dim); font-size: 1.3rem; }
 
   /* ---------- Footer ---------- */
   footer {
@@ -308,6 +311,15 @@
       </div>
     </div>
   </div>
+
+  <a class="feature feature-link" href="/semboller/">
+    <span class="ficon"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H12v18H4.5A2.5 2.5 0 0 0 2 22.5v-18Z"/><path d="M22 4.5A2.5 2.5 0 0 0 19.5 2H12v18h7.5a2.5 2.5 0 0 1 2.5 2.5v-18Z"/></svg></span>
+    <div>
+      <strong>Kahve falı sembolleri ve anlamları</strong>
+      <p>Kuş, yol, kalp, balık… Telvede aranan 12 sembolün fincanda nasıl göründüğü ve ne anlama gelebileceği.</p>
+    </div>
+    <span class="arrow" aria-hidden="true">›</span>
+  </a>
 
   <div class="card">
     <h2>Eğlence için</h2>
