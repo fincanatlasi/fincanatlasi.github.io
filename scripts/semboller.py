@@ -24,8 +24,8 @@ APP_STORE = "https://apps.apple.com/tr/app/id6816379260"
 BUGUN = date.today().isoformat()
 # Uygulama: günlük ücretsiz analiz telefonu doğrulanmış hesapta açılır (app/src/i18n/tr.ts).
 # Sembol isteği uç noktası ("fıncan mac" oturumunun Supabase fonksiyonu). Boşsa form gönderemez.
-ISTEK_UC = ""
-ISTEK_ANAHTAR = ""  # yalnız publishable (anon) anahtar; gizli anahtar asla
+ISTEK_UC = "https://vaicgzopgxwyfrupwhnc.supabase.co/functions/v1/symbol-request"
+ISTEK_ANAHTAR = ""  # verify_jwt=false: anahtar gönderilmez
 UCRETSIZ_NOT = "Telefonunu doğrulayan hesaplarda her gün 1 ücretsiz analiz."
 
 E = html.escape
