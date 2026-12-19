@@ -1,0 +1,121 @@
+{
+  "kaynak": "fincan-atlasi app/supabase/functions/_shared/symbols.ts (uygulamanın sembol sözlüğü)",
+  "kopyalanma": "2026-12-19",
+  "bolumler": {
+    "general_energy": "Genel enerji",
+    "near_term": "Yakın dönem",
+    "relationships": "İlişkiler",
+    "work_money": "İş ve para",
+    "self_note": "Kendine not"
+  },
+  "semboller": [
+    {
+      "slug": "kus",
+      "label": "bird",
+      "ad": "Kuş",
+      "glyph": "🐦",
+      "bolum": "near_term",
+      "anlam": "Beklediğin bir haber ya da davet gündeme gelebilir.",
+      "gorunum": "Kanat benzeri iki koyu telve uzantısı"
+    },
+    {
+      "slug": "yol",
+      "label": "road",
+      "ad": "Yol",
+      "glyph": "↗",
+      "bolum": "near_term",
+      "anlam": "Önünde düşünmeye değer yeni bir seçenek açılıyor olabilir.",
+      "gorunum": "Çepere doğru uzanan ince, açık renkli iz"
+    },
+    {
+      "slug": "kalp",
+      "label": "heart",
+      "ad": "Kalp",
+      "glyph": "♥",
+      "bolum": "relationships",
+      "anlam": "Yakın ilişkilerinde açık iletişim öne çıkıyor olabilir.",
+      "gorunum": "Tabana yakın, iki yuvarlak loblu koyu bölge"
+    },
+    {
+      "slug": "anahtar",
+      "label": "key",
+      "ad": "Anahtar",
+      "glyph": "🗝",
+      "bolum": "self_note",
+      "anlam": "Uzun süredir düşündüğün bir konuda çözümü kendinde bulabilirsin.",
+      "gorunum": "Halka ve çubuk biçimli ince telve izi"
+    },
+    {
+      "slug": "kopru",
+      "label": "bridge",
+      "ad": "Köprü",
+      "glyph": "⌒",
+      "bolum": "relationships",
+      "anlam": "Arası soğuyan biriyle yeniden bağ kurma isteği hissedebilirsin.",
+      "gorunum": "İki koyu kümeyi bağlayan kavisli açık alan"
+    },
+    {
+      "slug": "yildiz",
+      "label": "star",
+      "ad": "Yıldız",
+      "glyph": "✦",
+      "bolum": "general_energy",
+      "anlam": "Bu dönemde küçük başarıların sana iyi gelebilir.",
+      "gorunum": "Merkezden dışa açılan kısa çizgiler"
+    },
+    {
+      "slug": "agac",
+      "label": "tree",
+      "ad": "Ağaç",
+      "glyph": "🌳",
+      "bolum": "general_energy",
+      "anlam": "Sabırla büyüttüğün bir şey kök salıyor olabilir.",
+      "gorunum": "Dallanan dikey telve izi"
+    },
+    {
+      "slug": "balik",
+      "label": "fish",
+      "ad": "Balık",
+      "glyph": "🐟",
+      "bolum": "work_money",
+      "anlam": "Maddi konularda yeni bir fırsatı değerlendirme isteğin öne çıkıyor olabilir.",
+      "gorunum": "Yan duran oval gövde ve çatallı uç"
+    },
+    {
+      "slug": "dag",
+      "label": "mountain",
+      "ad": "Dağ",
+      "glyph": "⛰",
+      "bolum": "work_money",
+      "anlam": "Emek istediğini düşündüğün bir hedef, adım adım ilerlemeye uygun görünebilir.",
+      "gorunum": "Tepe biçiminde yükselen koyu kenar"
+    },
+    {
+      "slug": "hilal",
+      "label": "moon",
+      "ad": "Hilal",
+      "glyph": "☾",
+      "bolum": "self_note",
+      "anlam": "Kendine biraz sessiz zaman ayırmak iyi gelebilir.",
+      "gorunum": "İnce, kavisli açık renkli şerit"
+    },
+    {
+      "slug": "halka",
+      "label": "ring",
+      "ad": "Halka",
+      "glyph": "◯",
+      "bolum": "relationships",
+      "anlam": "Çevrendeki insanlarla bir araya gelme isteğin artıyor olabilir.",
+      "gorunum": "Kapalı, yuvarlak telve çizgisi"
+    },
+    {
+      "slug": "cicek",
+      "label": "flower",
+      "ad": "Çiçek",
+      "glyph": "✿",
+      "bolum": "general_energy",
+      "anlam": "Hayatına küçük güzellikler katma isteği öne çıkıyor olabilir.",
+      "gorunum": "Merkez etrafında taç yaprağı benzeri kümeler"
+    }
+  ]
+}
