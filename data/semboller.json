@@ -1,5 +1,5 @@
 {
-  "kaynak": "fincan-atlasi app/supabase/functions/_shared/symbols.ts (uygulamanın sembol sözlüğü)",
+  "kaynak": "fincan-atlasi app/supabase/functions/_shared/symbols.ts (uygulamanın sembol sözlüğü, commit b5575f5)",
   "kopyalanma": "2026-12-19",
   "bolumler": {
     "general_energy": "Genel enerji",
@@ -116,6 +116,66 @@
       "bolum": "general_energy",
       "anlam": "Hayatına küçük güzellikler katma isteği öne çıkıyor olabilir.",
       "gorunum": "Merkez etrafında taç yaprağı benzeri kümeler"
+    },
+    {
+      "slug": "kedi",
+      "label": "cat",
+      "ad": "Kedi",
+      "glyph": "🐈",
+      "bolum": "self_note",
+      "anlam": "Kendi alanına ve bağımsızlığına biraz daha özen göstermek iyi gelebilir.",
+      "gorunum": "İki sivri kulak ve kıvrık kuyruk benzeri telve izi",
+      "uygulamada_canli": false
+    },
+    {
+      "slug": "kopek",
+      "label": "dog",
+      "ad": "Köpek",
+      "glyph": "🐕",
+      "bolum": "relationships",
+      "anlam": "Yanında olan dostlarının değerini daha çok hissedebilirsin.",
+      "gorunum": "Sarkık kulaklı baş ve dört bacak benzeri koyu küme",
+      "uygulamada_canli": false
+    },
+    {
+      "slug": "at",
+      "label": "horse",
+      "ad": "At",
+      "glyph": "🐎",
+      "bolum": "near_term",
+      "anlam": "Bir süredir beklettiğin bir işi hızlandırma isteği duyabilirsin.",
+      "gorunum": "Uzun boyunlu, yeleli ve koşar duruşlu telve şekli",
+      "uygulamada_canli": false
+    },
+    {
+      "slug": "yilan",
+      "label": "snake",
+      "ad": "Yılan",
+      "glyph": "🐍",
+      "bolum": "self_note",
+      "anlam": "Artık sana uymayan bir alışkanlığı bırakıp yenilenme isteği öne çıkabilir.",
+      "gorunum": "Kıvrılarak uzanan, ucu hafif kalın ince telve izi",
+      "uygulamada_canli": false
+    },
+    {
+      "slug": "deve",
+      "label": "camel",
+      "ad": "Deve",
+      "glyph": "🐫",
+      "bolum": "work_money",
+      "anlam": "Uzun soluklu bir hedefte sabır ve dayanıklılığın sana yol gösterebilir.",
+      "gorunum": "Sırtında bir ya da iki tümsek olan uzun bacaklı şekil",
+      "uygulamada_canli": false
+    },
+    {
+      "slug": "goz",
+      "label": "eye",
+      "ad": "Göz",
+      "glyph": "👁",
+      "bolum": "general_energy",
+      "anlam": "Gözden kaçırdığın küçük ayrıntılara dikkat etmek sana yeni bir bakış açısı kazandırabilir.",
+      "gorunum": "Ortasında koyu bir nokta olan badem biçimli açık alan",
+      "uygulamada_canli": false
     }
   ]
 }

@@ -41,6 +41,12 @@ IKON = {
     "hilal": '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
     "halka": '<circle cx="12" cy="12" r="8"/>',
     "cicek": '<circle cx="12" cy="12" r="3"/><path d="M12 9V3"/><path d="M12 21v-6"/><path d="M9 12H3"/><path d="M21 12h-6"/><path d="m9.9 9.9-4.2-4.2"/><path d="m18.3 18.3-4.2-4.2"/><path d="m14.1 9.9 4.2-4.2"/><path d="m5.7 18.3 4.2-4.2"/>',
+    "kedi": '<path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/><path d="M8 14v.5"/><path d="M16 14v.5"/><path d="M11.25 16.25h1.5L12 17l-.75-.75Z"/>',
+    "kopek": '<path d="M11.25 16.25h1.5L12 17z"/><path d="M16 14v.5"/><path d="M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.702 11.702 0 0 0-.493-3.309"/><path d="M8 14v.5"/><path d="M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.497 7.497 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5"/>',
+    "at": '<path d="M5 21v-6l2-3h7l2-5 2-2 3 2-1 2h-2l-1 4v8"/><path d="M9 12v9"/><path d="M14 12v9"/><path d="M5 15 3 18"/>',
+    "yilan": '<path d="M3 18c2.5 0 2.5-4 5-4s2.5 4 5 4 2.5-6 5-6 2-3 2-5"/><circle cx="19.5" cy="5.5" r="2"/>',
+    "deve": '<path d="M4 21v-7c0-2 1-3 2.5-3 1-3 2-4.5 3.5-4.5S12 8 13 11c.7-1.5 1.5-2 2.5-2s1.8 1.2 2 3h1.5l1.5-3 1.5 1-2 5v6"/><path d="M8 14v7"/><path d="M15 14v7"/>',
+    "goz": '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
     "liste": '<path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H12v18H4.5A2.5 2.5 0 0 0 2 22.5v-18Z"/><path d="M22 4.5A2.5 2.5 0 0 0 19.5 2H12v18h7.5a2.5 2.5 0 0 1 2.5 2.5v-18Z"/>',
     "telefon": '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
 }
@@ -117,6 +123,11 @@ def sayfa(s: dict, d: dict) -> str:
         ],
     }
 
+    canli = s.get("uygulamada_canli", True)
+    # Sözlüğe yeni eklenen sembol uygulamada henüz canlı değilse tanıma/işaretleme iddiası yazılmaz.
+    isaret = " Fincan Atlası bu biçime benzeyen bölgeyi fotoğrafın üzerinde işaretler ve ne kadar belirgin olduğunu gösterir." if canli else ""
+    how_baslik = f"Fincanında {E(adk)} var mı?" if canli else "Fincanını uygulamada analiz et"
+
     kartlar = "\n".join(
         kart(f"/semboller/{x['slug']}/", x["slug"], x["ad"], bolumler[x["bolum"]]) for x in ilgili(s, d["semboller"])
     )
@@ -157,7 +168,7 @@ def sayfa(s: dict, d: dict) -> str:
 
   <section>
     <h2>Fincanda nasıl görünür?</h2>
-    <p>{E(s['gorunum'])}. Fincan Atlası bu biçime benzeyen bölgeyi fotoğrafın üzerinde işaretler ve ne kadar belirgin olduğunu gösterir.</p>
+    <p>{E(s['gorunum'])}.{isaret}</p>
   </section>
 
   <section>
@@ -166,7 +177,7 @@ def sayfa(s: dict, d: dict) -> str:
   </section>
 
   <section class="how">
-    <h2>Fincanında {E(adk)} var mı?</h2>
+    <h2>{how_baslik}</h2>
     <div class="how-grid">
       <ol>
         <li><strong>Fotoğrafları çek.</strong> Fincanın içi üç açıdan, tabağı bir kez. Fotoğraf net değilse uygulama hemen söyler.</li>
@@ -272,7 +283,7 @@ def merkez(d: dict) -> str:
   <nav class="crumbs" aria-label="Sayfa yolu"><a href="/">Ana sayfa</a> › <span>Semboller</span></nav>
 
   <h1><span class="glyph" aria-hidden="true">{svg('liste')}</span>Kahve falı sembolleri ve anlamları</h1>
-  <p class="lede">Fincan Atlası'nın telvede aradığı {n} sembol, yorumdaki bölümlerine göre. Her birinin fincanda nasıl göründüğünü ve ne anlama gelebileceğini sembolün sayfasında bulursun.</p>
+  <p class="lede">Fincan Atlası sembol sözlüğündeki {n} sembol, yorumdaki bölümlerine göre. Her birinin fincanda nasıl göründüğünü ve ne anlama gelebileceğini sembolün sayfasında bulursun.</p>
 
 {grup_html}
 

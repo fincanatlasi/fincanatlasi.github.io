@@ -154,7 +154,7 @@ def sayfa(d: dict) -> str:
 
   <section>
     <h2>Telvede aranan semboller</h2>
-    <p>Fincan Atlası telvede {len(d['semboller'])} sembol arar. Her birinin fincanda nasıl göründüğünü ve ne anlama gelebileceğini sembolün sayfasında bulursun.</p>
+    <p>Fincan Atlası sembol sözlüğünde {len(d['semboller'])} sembol var. Her birinin fincanda nasıl göründüğünü ve ne anlama gelebileceğini sembolün sayfasında bulursun.</p>
     <div class="cards">
 {kartlar}
     </div>
