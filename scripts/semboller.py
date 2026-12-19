@@ -22,6 +22,8 @@ SITE = "https://fincan.koseogluapps.com"
 PLAY = "https://play.google.com/store/apps/details?id=app.fincanatlasi"
 APP_STORE = "https://apps.apple.com/tr/app/id6816379260"
 BUGUN = date.today().isoformat()
+# Uygulama: günlük ücretsiz analiz telefonu doğrulanmış hesapta açılır (app/src/i18n/tr.ts).
+UCRETSIZ_NOT = "Telefonunu doğrulayan hesaplarda her gün 1 ücretsiz analiz."
 
 E = html.escape
 
@@ -178,7 +180,7 @@ def sayfa(s: dict, d: dict) -> str:
       <a class="store" href="{APP_STORE}"><span class="ficon mz ios" aria-hidden="true"></span><span><small>iPhone için</small>App Store</span></a>
       <a class="store" href="{PLAY}"><span class="ficon mz play" aria-hidden="true"></span><span><small>Android için</small>Google Play</span></a>
     </div>
-    <p class="note">Her gün 1 ücretsiz analiz.</p>
+    <p class="note">{E(UCRETSIZ_NOT)}</p>
   </section>
 
   <section>
@@ -274,6 +276,13 @@ def merkez(d: dict) -> str:
 
 {grup_html}
 
+  <section>
+    <h2>Nasıl bakılır?</h2>
+    <div class="cards cards-wide">
+{kart("/rehber/kahve-fali-nasil-bakilir/", "telefon", "Kahve falı nasıl bakılır?", "Fincanı fotoğraflamaktan yorumu okumaya adım adım")}
+    </div>
+  </section>
+
   <section class="how">
     <h2>Fincanında hangi semboller var?</h2>
     <p>Fincanının fotoğrafını çek; uygulama telvedeki sembolleri fotoğrafın üzerinde işaretlesin, anlamlarını oku.</p>
@@ -282,7 +291,7 @@ def merkez(d: dict) -> str:
       <a class="store" href="{APP_STORE}"><span class="ficon mz ios" aria-hidden="true"></span><span><small>iPhone için</small>App Store</span></a>
       <a class="store" href="{PLAY}"><span class="ficon mz play" aria-hidden="true"></span><span><small>Android için</small>Google Play</span></a>
     </div>
-    <p class="note">Her gün 1 ücretsiz analiz.</p>
+    <p class="note">{E(UCRETSIZ_NOT)}</p>
   </section>
 
   <aside class="fun">
