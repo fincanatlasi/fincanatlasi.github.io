@@ -175,8 +175,8 @@ def sayfa(s: dict, d: dict) -> str:
     </div>
     <a class="btn-primary" data-store href="{PLAY}">Fincanını uygulamada analiz et</a>
     <div class="stores">
-      <a class="store" href="{APP_STORE}"><span class="ficon">{svg('telefon')}</span><span><small>iPhone için</small>App Store</span></a>
-      <a class="store" href="{PLAY}"><span class="ficon">{svg('telefon')}</span><span><small>Android için</small>Google Play</span></a>
+      <a class="store" href="{APP_STORE}"><span class="ficon mz ios" aria-hidden="true"></span><span><small>iPhone için</small>App Store</span></a>
+      <a class="store" href="{PLAY}"><span class="ficon mz play" aria-hidden="true"></span><span><small>Android için</small>Google Play</span></a>
     </div>
     <p class="note">Her gün 1 ücretsiz analiz.</p>
   </section>
@@ -279,8 +279,8 @@ def merkez(d: dict) -> str:
     <p>Fincanının fotoğrafını çek; uygulama telvedeki sembolleri fotoğrafın üzerinde işaretlesin, anlamlarını oku.</p>
     <a class="btn-primary" data-store href="{PLAY}">Fincanını uygulamada analiz et</a>
     <div class="stores">
-      <a class="store" href="{APP_STORE}"><span class="ficon">{svg('telefon')}</span><span><small>iPhone için</small>App Store</span></a>
-      <a class="store" href="{PLAY}"><span class="ficon">{svg('telefon')}</span><span><small>Android için</small>Google Play</span></a>
+      <a class="store" href="{APP_STORE}"><span class="ficon mz ios" aria-hidden="true"></span><span><small>iPhone için</small>App Store</span></a>
+      <a class="store" href="{PLAY}"><span class="ficon mz play" aria-hidden="true"></span><span><small>Android için</small>Google Play</span></a>
     </div>
     <p class="note">Her gün 1 ücretsiz analiz.</p>
   </section>
