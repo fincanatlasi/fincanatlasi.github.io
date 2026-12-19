@@ -202,9 +202,9 @@ section ul li { margin-bottom: 0.35rem; }
   min-height: 48px;
   padding: 0 1.1rem;
   border-radius: 12px;
-  border: 1px solid var(--peach);
+  border: 1px solid var(--line);
   background: transparent;
-  color: var(--peach);
+  color: var(--cream);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
