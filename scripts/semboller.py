@@ -47,6 +47,12 @@ IKON = {
     "yilan": '<path d="M3 18c2.5 0 2.5-4 5-4s2.5 4 5 4 2.5-6 5-6 2-3 2-5"/><circle cx="19.5" cy="5.5" r="2"/>',
     "deve": '<path d="M4 21v-7c0-2 1-3 2.5-3 1-3 2-4.5 3.5-4.5S12 8 13 11c.7-1.5 1.5-2 2.5-2s1.8 1.2 2 3h1.5l1.5-3 1.5 1-2 5v6"/><path d="M8 14v7"/><path d="M15 14v7"/>',
     "goz": '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
+    "kaplumbaga": '<path d="M4 15a7 7 0 0 1 14 0Z"/><path d="M18 13.5c1-2 3.5-1.5 3.5.5 0 1.2-1.2 1.5-3.5 1"/><path d="M7 15v3"/><path d="M15 15v3"/><path d="m8.5 14 2.5-3 2.5 3"/>',
+    "fil": '<path d="M3 19v-7a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v5a1.5 1.5 0 0 0 3 0"/><path d="M3 19h3v-4h5v4h3v-4"/><path d="M12 8c-1.5 3 0 6 3 5.5"/><path d="M16.5 11v.5"/>',
+    "aslan": '<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5 14 5l3-.8.8 3 3 .8-1 3 1.7 2-2.5 1.5v3l-3 .2-1.5 2.8-2.5-1.5L9.5 20.5 8 17.7l-3-.2v-3L2.5 13l1.7-2-1-3 3-.8.8-3 3 .8Z"/><path d="M10.5 11.5v.5"/><path d="M13.5 11.5v.5"/>',
+    "tavsan": '<circle cx="12" cy="16" r="5.5"/><path d="M9.5 11C7 7 7 2.5 8.5 2.5S11 6 11 10.5"/><path d="M14.5 11C17 7 17 2.5 15.5 2.5S13 6 13 10.5"/><path d="M10 15v.5"/><path d="M14 15v.5"/>',
+    "kelebek": '<path d="M12 7v12"/><path d="M12 11C9 4 3 4 3 8c0 3 3 5 9 5"/><path d="M12 11c3-7 9-7 9-3 0 3-3 5-9 5"/><path d="M12 13c-5 0-7 2-6 4.5S11 20 12 16"/><path d="M12 13c5 0 7 2 6 4.5S13 20 12 16"/><path d="m12 7-2-3"/><path d="m12 7 2-3"/>',
+    "insan": '<circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V15"/><path d="M7 10.5h10"/><path d="m12 15-3.5 6"/><path d="m12 15 3.5 6"/>',
     "liste": '<path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H12v18H4.5A2.5 2.5 0 0 0 2 22.5v-18Z"/><path d="M22 4.5A2.5 2.5 0 0 0 19.5 2H12v18h7.5a2.5 2.5 0 0 1 2.5 2.5v-18Z"/>',
     "telefon": '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
 }
@@ -65,8 +71,20 @@ def kucuk(ad: str) -> str:
     return ilk + ad[1:]
 
 
-HAYVANLAR = ["at", "kus", "balik", "yilan", "kedi", "kopek", "deve"]
+HAYVANLAR = ["at", "kus", "balik", "yilan", "kedi", "kopek", "deve", "aslan", "fil", "tavsan", "kaplumbaga", "kelebek"]
 HAYVAN_YOLU = "/semboller/hayvanlar/"
+
+
+# Telvedeki şekli birbirine yakın semboller. Karşılaştırma metni sözlükteki "gorunum" alanlarıdır; yeni anlam yazılmaz.
+BENZER = {
+    "kus": ["kelebek", "balik"], "yol": ["yilan", "kopru"], "kalp": ["cicek", "halka"], "anahtar": ["halka", "yol"],
+    "kopru": ["hilal", "dag"], "yildiz": ["cicek", "goz"], "agac": ["insan", "cicek"], "balik": ["kus", "goz"],
+    "dag": ["deve", "kopru"], "hilal": ["kopru", "halka"], "halka": ["goz", "hilal"], "cicek": ["yildiz", "kelebek"],
+    "kedi": ["tavsan", "kopek", "aslan"], "kopek": ["kedi", "aslan", "at"], "at": ["deve", "kopek"],
+    "yilan": ["yol", "hilal"], "deve": ["at", "dag", "kaplumbaga"], "goz": ["halka", "balik"],
+    "kaplumbaga": ["deve", "balik"], "fil": ["deve", "at"], "aslan": ["kedi", "kopek"], "tavsan": ["kedi", "kopek"],
+    "kelebek": ["kus", "cicek"], "insan": ["agac", "anahtar"],
+}
 
 
 def yayin_tarihi(hedef: Path) -> str:
@@ -83,8 +101,11 @@ def veri() -> dict:
 
 
 def ilgili(s: dict, tum: list[dict], adet: int = 5) -> list[dict]:
-    ayni = [x for x in tum if x["bolum"] == s["bolum"] and x["slug"] != s["slug"]]
-    diger = [x for x in tum if x["bolum"] != s["bolum"]]
+    """Kendinden sonra gelenlerden başlar; bağlantılar hep aynı ilk sembollere yığılmaz."""
+    i = tum.index(s)
+    sirali = [x for x in tum[i + 1:] + tum[:i] if x["slug"] not in BENZER[s["slug"]]]
+    ayni = [x for x in sirali if x["bolum"] == s["bolum"]][:3]
+    diger = [x for x in sirali if x["bolum"] != s["bolum"]]
     return (ayni + diger)[:adet]
 
 
@@ -104,9 +125,12 @@ def sayfa(s: dict, d: dict) -> str:
     title = f"Kahve Falında {ad} Görmek Ne Anlama Gelir? · Fincan Atlası"
     h1 = f"Kahve falında {adk} görmek ne anlama gelir?"
     anlam_kucuk = s["anlam"][0].lower() + s["anlam"][1:]
-    desc = f"Telvede {adk}: {anlam_kucuk} Fincanda nasıl görünür, yorumda hangi bölümde yer alır?"
+    # analizde: false → sembol uygulamanın Sembol rehberinde var, fincan analizinin 12 sembolünde yok.
+    analizde = s.get("analizde", True)
+    soru = "yorumda hangi bölümde yer alır?" if analizde else "hangi şekillerle karışabilir?"
+    desc = f"Telvede {adk}: {anlam_kucuk} Fincanda nasıl görünür, {soru}"
     if len(desc) > 160:
-        desc = f"Telvede {adk} ne anlama gelir, fincanda nasıl görünür ve yorumda hangi bölümde yer alır? Fincan Atlası sembol sözlüğü."
+        desc = f"Telvede {adk} ne anlama gelir, fincanda nasıl görünür, {soru} Fincan Atlası sembol sözlüğü."
     bolum_listesi = ", ".join(bolumler.values())
 
     ld_article = {
@@ -136,10 +160,26 @@ def sayfa(s: dict, d: dict) -> str:
         ],
     }
 
-    canli = s.get("uygulamada_canli", True)
-    # Sözlüğe yeni eklenen sembol uygulamada henüz canlı değilse tanıma/işaretleme iddiası yazılmaz.
-    isaret = " Fincan Atlası bu biçime benzeyen bölgeyi fotoğrafın üzerinde işaretler ve ne kadar belirgin olduğunu gösterir." if canli else ""
-    how_baslik = f"Fincanında {E(adk)} var mı?" if canli else "Fincanını uygulamada analiz et"
+    # Analizde olmayan sembol için tanıma, işaretleme ya da "yorumunda anlatılır" iddiası yazılmaz.
+    isaret = " Fincan Atlası bu biçime benzeyen bölgeyi fotoğrafın üzerinde işaretler ve ne kadar belirgin olduğunu gösterir." if analizde else ""
+    how_baslik = f"Fincanında {E(adk)} var mı?" if analizde else "Fincanını uygulamada analiz et"
+
+    if analizde:
+        kaynak = "Fincan Atlası sembol sözlüğü"
+        etiket = "Bölüm"
+        yer_h2 = "Yorumda nerede yer alır?"
+        yer = f"{E(ad)}, yorumunda <strong>{E(bolum)}</strong> başlığı altında anlatılır. Fincan Atlası yorumu beş bölümden oluşur: {E(bolum_listesi)}."
+    else:
+        kaynak = "Fincan Atlası sembol rehberi"
+        etiket = "Konu"
+        yer_h2 = "Hangi konuyla ilgilidir?"
+        yer = f"Fincan Atlası sembol rehberinde {E(adk)} <strong>{E(bolum)}</strong> konusundadır. Rehberdeki semboller beş konuya ayrılır: {E(bolum_listesi)}."
+    sozluk = {x["slug"]: x for x in d["semboller"]}
+    benzerler = [sozluk[x] for x in BENZER[s["slug"]]]
+    satirlar = "\n".join(
+        [f'        <tr><th scope="row">{E(ad)}</th><td>{E(s["gorunum"])}</td></tr>']
+        + [f'        <tr><th scope="row"><a href="/semboller/{x["slug"]}/">{E(x["ad"])}</a></th><td>{E(x["gorunum"])}</td></tr>' for x in benzerler]
+    )
 
     kartlar = "\n".join(
         kart(f"/semboller/{x['slug']}/", x["slug"], x["ad"], bolumler[x["bolum"]]) for x in ilgili(s, d["semboller"])
@@ -179,7 +219,7 @@ def sayfa(s: dict, d: dict) -> str:
   <h1><span class="glyph" aria-hidden="true">{svg(s['slug'])}</span>{E(h1[0].upper() + h1[1:])}</h1>
 
   <p class="answer"><strong>Kısa cevap:</strong> {E(s['anlam'])}</p>
-  <p class="meta-line">Bölüm: <strong>{E(bolum)}</strong> · Kaynak: Fincan Atlası sembol sözlüğü</p>
+  <p class="meta-line">{etiket}: <strong>{E(bolum)}</strong> · Kaynak: {kaynak}</p>
 
   <section>
     <h2>Fincanda nasıl görünür?</h2>
@@ -187,8 +227,19 @@ def sayfa(s: dict, d: dict) -> str:
   </section>
 
   <section>
-    <h2>Yorumda nerede yer alır?</h2>
-    <p>{E(ad)}, yorumunda <strong>{E(bolum)}</strong> başlığı altında anlatılır. Fincan Atlası yorumu beş bölümden oluşur: {E(bolum_listesi)}.</p>
+    <h2>Hangi şekillerle karışabilir?</h2>
+    <p>Fincandaki şekilden emin değilsen ayrıntıları karşılaştır.</p>
+    <table class="tips">
+      <thead><tr><th scope="col">Sembol</th><th scope="col">Telvedeki şekli</th></tr></thead>
+      <tbody>
+{satirlar}
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>{yer_h2}</h2>
+    <p>{yer}</p>
   </section>
 
   <section class="how">
@@ -299,7 +350,7 @@ def merkez(d: dict) -> str:
   <nav class="crumbs" aria-label="Sayfa yolu"><a href="/">Ana sayfa</a> › <span>Semboller</span></nav>
 
   <h1><span class="glyph" aria-hidden="true">{svg('liste')}</span>Kahve falı sembolleri ve anlamları</h1>
-  <p class="lede">Fincan Atlası sembol sözlüğündeki {n} sembol, yorumdaki bölümlerine göre. Her birinin fincanda nasıl göründüğünü ve ne anlama gelebileceğini sembolün sayfasında bulursun.</p>
+  <p class="lede">Fincan Atlası sembol sözlüğü ve sembol rehberinden {n} sembol, konularına göre. Her birinin fincanda nasıl göründüğünü ve ne anlama gelebileceğini sembolün sayfasında bulursun.</p>
 
 {grup_html}
 

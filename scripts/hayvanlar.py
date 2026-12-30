@@ -4,7 +4,7 @@
 Kullanım (depo kökünden):  python3 scripts/hayvanlar.py [--sitemap]
 
 Görünüm ve anlamlar data/semboller.json'dan (uygulamanın sembol sözlüğü) gelir; burada yeni anlam yazılmaz.
-Hayvanların bir kısmı uygulamada henüz canlı değil (uygulamada_canli: false); bu yüzden
+Hayvanların çoğu yalnız uygulamanın Sembol rehberinde var, fincan analizinde yok (analizde: false); bu yüzden
 sayfada uygulamanın bu hayvanları tanıdığı söylenmez.
 """
 from __future__ import annotations
@@ -31,7 +31,7 @@ def sayfa(d: dict) -> str:
     ad_listesi = ", ".join(adlar[:-1]) + " ve " + adlar[-1]
     title = "Kahve Falında Hayvan Sembolleri ve Anlamları · Fincan Atlası"
     h1 = "Kahve falında hayvan sembolleri ve anlamları"
-    desc = f"Kahve falında hayvan görmek ne anlama gelir? {ad_listesi[0].upper() + ad_listesi[1:]}: telvede nasıl görünür, nasıl yorumlanır? Eğlence amaçlı."
+    desc = f"Kahve falında hayvan görmek ne anlama gelir? Yılan, kedi, balık, aslan, fil ve {n - 5} hayvan daha: telvedeki şekli ve anlamı. Eğlence amaçlı."
     ld_article = {
         "@context": "https://schema.org",
         "@type": "Article",
@@ -95,8 +95,8 @@ def sayfa(d: dict) -> str:
 
   <h1><span class="glyph" aria-hidden="true">{S.svg('at')}</span>{E(h1)}</h1>
 
-  <p class="answer"><strong>Kısa cevap:</strong> Kahve falında her hayvanın yorumu farklıdır. Fincan Atlası sembol sözlüğünde {n} hayvan var: {E(ad_listesi)}. Aşağıda her birinin telvede nasıl göründüğünü ve ne anlama gelebileceğini yan yana bulursun.</p>
-  <p class="meta-line">Kaynak: Fincan Atlası sembol sözlüğü</p>
+  <p class="answer"><strong>Kısa cevap:</strong> Kahve falında her hayvanın yorumu farklıdır. Bu sayfada {n} hayvan var: {E(ad_listesi)}. Aşağıda her birinin telvede nasıl göründüğünü ve ne anlama gelebileceğini yan yana bulursun.</p>
+  <p class="meta-line">Kaynak: Fincan Atlası sembol sözlüğü ve sembol rehberi</p>
 
   <section>
     <h2>Hangi hayvan ne anlama gelir?</h2>
@@ -117,8 +117,8 @@ def sayfa(d: dict) -> str:
   </section>
 
   <section>
-    <h2>Yorumun hangi bölümünde yer alır?</h2>
-    <p>Sözlükte her sembol yorumun bir bölümüne bağlıdır. Hayvanlar şöyle dağılır:</p>
+    <h2>Hangi hayvan hangi konuyla ilgilidir?</h2>
+    <p>Her sembol bir konuya bağlıdır. Hayvanlar şöyle dağılır:</p>
     <ul>
 {bolumler}
     </ul>
