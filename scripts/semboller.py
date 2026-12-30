@@ -65,6 +65,19 @@ def kucuk(ad: str) -> str:
     return ilk + ad[1:]
 
 
+HAYVANLAR = ["at", "kus", "balik", "yilan", "kedi", "kopek", "deve"]
+HAYVAN_YOLU = "/semboller/hayvanlar/"
+
+
+def yayin_tarihi(hedef: Path) -> str:
+    """Sayfa yeniden üretilince ilk yayın tarihi değişmez."""
+    if hedef.exists():
+        m = re.search(r'"datePublished": "([^"]+)"', hedef.read_text(encoding="utf-8"))
+        if m:
+            return m.group(1)
+    return BUGUN
+
+
 def veri() -> dict:
     return json.loads((KOK / "data" / "semboller.json").read_text(encoding="utf-8"))
 
@@ -104,7 +117,7 @@ def sayfa(s: dict, d: dict) -> str:
         "inLanguage": "tr",
         "mainEntityOfPage": url,
         "image": f"{SITE}/assets/og_image.png",
-        "datePublished": BUGUN,
+        "datePublished": yayin_tarihi(KOK / "semboller" / s["slug"] / "index.html"),
         "dateModified": BUGUN,
         "author": {"@type": "Organization", "name": "Fincan Atlası", "url": f"{SITE}/"},
         "publisher": {
@@ -131,6 +144,8 @@ def sayfa(s: dict, d: dict) -> str:
     kartlar = "\n".join(
         kart(f"/semboller/{x['slug']}/", x["slug"], x["ad"], bolumler[x["bolum"]]) for x in ilgili(s, d["semboller"])
     )
+    if s["slug"] in HAYVANLAR:
+        kartlar += "\n" + kart(HAYVAN_YOLU, "at", "Hayvan sembolleri", f"{len(HAYVANLAR)} hayvan yan yana")
     kartlar += "\n" + kart("/semboller/", "liste", "Tüm semboller", f"{len(d['semboller'])} sembol ve anlamları")
 
     return f"""<!DOCTYPE html>
@@ -287,6 +302,13 @@ def merkez(d: dict) -> str:
   <p class="lede">Fincan Atlası sembol sözlüğündeki {n} sembol, yorumdaki bölümlerine göre. Her birinin fincanda nasıl göründüğünü ve ne anlama gelebileceğini sembolün sayfasında bulursun.</p>
 
 {grup_html}
+
+  <section>
+    <h2>Konuya göre</h2>
+    <div class="cards cards-wide">
+{kart(HAYVAN_YOLU, "at", "Kahve falında hayvan sembolleri", f"{len(HAYVANLAR)} hayvan: fincanda nasıl görünür, ne anlama gelebilir")}
+    </div>
+  </section>
 
   <section>
     <h2>Nasıl bakılır?</h2>

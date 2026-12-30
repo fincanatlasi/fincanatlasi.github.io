@@ -64,7 +64,7 @@ def sayfa(d: dict) -> str:
         "inLanguage": "tr",
         "mainEntityOfPage": url,
         "image": f"{S.SITE}/assets/og_image.png",
-        "datePublished": S.BUGUN,
+        "datePublished": S.yayin_tarihi(S.KOK / YOL.strip("/") / "index.html"),
         "dateModified": S.BUGUN,
         "author": {"@type": "Organization", "name": "Fincan Atlası", "url": f"{S.SITE}/"},
         "publisher": {"@type": "Organization", "name": "Fincan Atlası",
