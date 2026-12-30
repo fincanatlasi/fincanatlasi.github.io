@@ -177,3 +177,46 @@ section ul li { margin-bottom: 0.35rem; }
 .tips tbody th { color: var(--cream); font-weight: 600; white-space: nowrap; }
 .tips td { color: var(--cream-dim); }
 @media (max-width: 420px) { .tips tbody th { white-space: normal; } }
+
+/* Sembol arama ve "bize bildir" formu (/semboller/) */
+.ara { margin: 1.25rem 0 0.5rem; }
+.ara label, #istek-form label { display: block; font-size: 0.9rem; color: var(--cream-dim); margin-bottom: 0.35rem; }
+.ara input, #istek-form input[name=sembol] {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--plum-light);
+  color: var(--cream);
+  font: inherit;
+}
+.ara input:focus, #istek-form input:focus { outline: 2px solid var(--peach); outline-offset: 2px; }
+.ara-yok {
+  margin: 1rem 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--plum-light);
+}
+.ara-yok p { margin: 0 0 0.8rem; }
+.istek-satir { display: flex; gap: 0.6rem; }
+.istek-satir input { flex: 1; min-width: 0; }
+.btn-ikincil {
+  min-height: 48px;
+  padding: 0 1.1rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--cream);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-ikincil:hover { background: rgba(255, 237, 213, 0.08); }
+.btn-ikincil:disabled { opacity: 0.6; cursor: default; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.istek-durum { min-height: 1.4em; margin: 0.6rem 0 0.2rem !important; }
+.istek-not { font-size: 0.8rem; color: var(--cream-dim); margin: 0 !important; }
+[hidden] { display: none !important; }

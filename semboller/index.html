@@ -29,7 +29,26 @@
   <h1><span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H12v18H4.5A2.5 2.5 0 0 0 2 22.5v-18Z"/><path d="M22 4.5A2.5 2.5 0 0 0 19.5 2H12v18h7.5a2.5 2.5 0 0 1 2.5 2.5v-18Z"/></svg></span>Kahve falı sembolleri ve anlamları</h1>
   <p class="lede">Fincan Atlası sembol sözlüğü ve sembol rehberinden 24 sembol, konularına göre. Her birinin fincanda nasıl göründüğünü ve ne anlama gelebileceğini sembolün sayfasında bulursun.</p>
 
-  <section>
+  <div class="ara" role="search">
+    <label for="sembol-ara">Sembol ara</label>
+    <input id="sembol-ara" type="search" placeholder="Örn. kuş, yılan, anahtar" autocomplete="off" enterkeyhint="search">
+  </div>
+
+  <div id="ara-yok" class="ara-yok" hidden>
+    <p><strong>“<span id="ara-sorgu"></span>” bu listede yok.</strong> Aradığın sembolü bize bildir; inceleyip eklemeye çalışalım.</p>
+    <form id="istek-form" data-uc="https://vaicgzopgxwyfrupwhnc.supabase.co/functions/v1/symbol-request" data-anahtar="" novalidate>
+      <label for="istek-sembol">Sembolün adı</label>
+      <div class="istek-satir">
+        <input id="istek-sembol" name="sembol" type="text" maxlength="40" autocomplete="off" required>
+        <button type="submit" class="btn-ikincil">Bize bildir</button>
+      </div>
+      <input name="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+      <p id="istek-durum" class="istek-durum" role="status" aria-live="polite"></p>
+      <p class="istek-not">Yazdığın sembol adı ve bu sayfanın adresi gönderilir. Kötüye kullanımı önlemek için IP adresinden kısa süreli bir özet üretilir. Adını ya da e-postanı istemiyoruz. <a href="/gizlilik/">Gizlilik Politikası</a></p>
+    </form>
+  </div>
+
+  <section data-grup>
     <h2>Genel enerji</h2>
     <div class="cards cards-wide">
 <a class="link-card" href="/semboller/yildiz/"><span class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span><span><strong>Yıldız</strong><small>Bu dönemde küçük başarıların sana iyi gelebilir.</small></span></a>
@@ -39,7 +58,7 @@
 <a class="link-card" href="/semboller/kelebek/"><span class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v12"/><path d="M12 11C9 4 3 4 3 8c0 3 3 5 9 5"/><path d="M12 11c3-7 9-7 9-3 0 3-3 5-9 5"/><path d="M12 13c-5 0-7 2-6 4.5S11 20 12 16"/><path d="M12 13c5 0 7 2 6 4.5S13 20 12 16"/><path d="m12 7-2-3"/><path d="m12 7 2-3"/></svg></span><span><strong>Kelebek</strong><small>Küçük bir değişim hayatına hafiflik ve renk katabilir.</small></span></a>
     </div>
   </section>
-  <section>
+  <section data-grup>
     <h2>Yakın dönem</h2>
     <div class="cards cards-wide">
 <a class="link-card" href="/semboller/kus/"><span class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3"/><path d="M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/></svg></span><span><strong>Kuş</strong><small>Beklediğin bir haber ya da davet gündeme gelebilir.</small></span></a>
@@ -48,7 +67,7 @@
 <a class="link-card" href="/semboller/tavsan/"><span class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="16" r="5.5"/><path d="M9.5 11C7 7 7 2.5 8.5 2.5S11 6 11 10.5"/><path d="M14.5 11C17 7 17 2.5 15.5 2.5S13 6 13 10.5"/><path d="M10 15v.5"/><path d="M14 15v.5"/></svg></span><span><strong>Tavşan</strong><small>Bir fırsatı fark edip hızla değerlendirme isteği duyabilirsin.</small></span></a>
     </div>
   </section>
-  <section>
+  <section data-grup>
     <h2>İlişkiler</h2>
     <div class="cards cards-wide">
 <a class="link-card" href="/semboller/kalp/"><span class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><span><strong>Kalp</strong><small>Yakın ilişkilerinde açık iletişim öne çıkıyor olabilir.</small></span></a>
@@ -59,7 +78,7 @@
 <a class="link-card" href="/semboller/insan/"><span class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V15"/><path d="M7 10.5h10"/><path d="m12 15-3.5 6"/><path d="m12 15 3.5 6"/></svg></span><span><strong>İnsan</strong><small>Hayatında önemli bir yeri olan biri bu dönem daha çok aklına gelebilir.</small></span></a>
     </div>
   </section>
-  <section>
+  <section data-grup>
     <h2>İş ve para</h2>
     <div class="cards cards-wide">
 <a class="link-card" href="/semboller/balik/"><span class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/></svg></span><span><strong>Balık</strong><small>Maddi konularda yeni bir fırsatı değerlendirme isteğin öne çıkıyor olabilir.</small></span></a>
@@ -69,7 +88,7 @@
 <a class="link-card" href="/semboller/aslan/"><span class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5 14 5l3-.8.8 3 3 .8-1 3 1.7 2-2.5 1.5v3l-3 .2-1.5 2.8-2.5-1.5L9.5 20.5 8 17.7l-3-.2v-3L2.5 13l1.7-2-1-3 3-.8.8-3 3 .8Z"/><path d="M10.5 11.5v.5"/><path d="M13.5 11.5v.5"/></svg></span><span><strong>Aslan</strong><small>Kendine güvenip söz alma cesareti duyabilirsin.</small></span></a>
     </div>
   </section>
-  <section>
+  <section data-grup>
     <h2>Kendine not</h2>
     <div class="cards cards-wide">
 <a class="link-card" href="/semboller/anahtar/"><span class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg></span><span><strong>Anahtar</strong><small>Uzun süredir düşündüğün bir konuda çözümü kendinde bulabilirsin.</small></span></a>
@@ -121,5 +140,6 @@
     if (ios) document.querySelectorAll('[data-store]').forEach(function (a) { a.href = 'https://apps.apple.com/tr/app/id6816379260'; });
   })();
 </script>
+<script src="/assets/sembol-ara.js" defer></script>
 </body>
 </html>
