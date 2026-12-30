@@ -1,5 +1,5 @@
 /* /semboller/ dizininde arama ve "listede yok, bize bildir" formu.
-   Yalnız yazılan sembol adı gönderilir; kişisel veri istenmez. */
+   Gövde: sembol adı, sayfa yolu, bot tuzağı (hp). Ad ya da e-posta istenmez. */
 (function () {
   var kutu = document.getElementById('sembol-ara');
   var yok = document.getElementById('ara-yok');
@@ -68,10 +68,12 @@
     }).then(function (r) {
       if (r.ok) {
         form.dataset.gonderildi = '1';
-        durum.textContent = 'Teşekkürler! "' + ad + '" sembolünü inceleyip sözlüğe eklemeye çalışacağız.';
+        durum.textContent = 'Teşekkürler! "' + ad + '" sembolünü inceleyip eklemeye çalışacağız.';
         alan.value = '';
       } else if (r.status === 429) {
         durum.textContent = 'Kısa sürede çok fazla bildirim geldi. Biraz sonra tekrar dene.';
+      } else if (r.status >= 500) {
+        durum.textContent = 'Şu an gönderilemiyor, daha sonra tekrar dene.';
       } else {
         durum.textContent = 'Bu ad gönderilemedi. Yalnız harf kullanarak tekrar dene.';
       }

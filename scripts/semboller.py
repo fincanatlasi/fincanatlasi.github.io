@@ -361,7 +361,7 @@ def merkez(d: dict) -> str:
   </div>
 
   <div id="ara-yok" class="ara-yok" hidden>
-    <p><strong>“<span id="ara-sorgu"></span>” sözlükte yok.</strong> Aradığın sembolü bize bildir; inceleyip sözlüğe eklemeye çalışalım.</p>
+    <p><strong>“<span id="ara-sorgu"></span>” bu listede yok.</strong> Aradığın sembolü bize bildir; inceleyip eklemeye çalışalım.</p>
     <form id="istek-form" data-uc="{E(ISTEK_UC)}" data-anahtar="{E(ISTEK_ANAHTAR)}" novalidate>
       <label for="istek-sembol">Sembolün adı</label>
       <div class="istek-satir">
@@ -370,7 +370,7 @@ def merkez(d: dict) -> str:
       </div>
       <input name="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
       <p id="istek-durum" class="istek-durum" role="status" aria-live="polite"></p>
-      <p class="istek-not">Yalnız yazdığın sembol adı gönderilir; ad, e-posta ya da başka kişisel bilgi istemiyoruz.</p>
+      <p class="istek-not">Yazdığın sembol adı ve bu sayfanın adresi gönderilir. Kötüye kullanımı önlemek için IP adresinden kısa süreli bir özet üretilir. Adını ya da e-postanı istemiyoruz. <a href="/gizlilik/">Gizlilik Politikası</a></p>
     </form>
   </div>
 
