@@ -160,6 +160,13 @@ def sayfa(d: dict) -> str:
     </div>
   </section>
 
+  <section>
+    <h2>El falını da merak ediyorsan</h2>
+    <div class="cards">
+{S.kart("/rehber/el-fali-nasil-bakilir/", "telefon", "El falı nasıl bakılır?", "Dört ana çizgi, yerleri ve anlamları")}
+    </div>
+  </section>
+
   <aside class="fun">
     <strong>Eğlence için</strong>
     <p>Fincan Atlası eğlence ve kişisel düşünme amaçlıdır. Sağlık, hukuk, finans veya güvenlik kararlarının yerine geçmez.</p>
