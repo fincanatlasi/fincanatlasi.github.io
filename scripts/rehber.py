@@ -64,7 +64,7 @@ def sayfa(d: dict) -> str:
         "inLanguage": "tr",
         "mainEntityOfPage": url,
         "image": f"{S.SITE}/assets/og_image.png",
-        "datePublished": S.BUGUN,
+        "datePublished": S.yayin_tarihi(S.KOK / YOL.strip("/") / "index.html"),
         "dateModified": S.BUGUN,
         "author": {"@type": "Organization", "name": "Fincan Atlası", "url": f"{S.SITE}/"},
         "publisher": {"@type": "Organization", "name": "Fincan Atlası",
@@ -153,8 +153,8 @@ def sayfa(d: dict) -> str:
   </section>
 
   <section>
-    <h2>Telvede aranan semboller</h2>
-    <p>Fincan Atlası sembol sözlüğünde {len(d['semboller'])} sembol var. Her birinin fincanda nasıl göründüğünü ve ne anlama gelebileceğini sembolün sayfasında bulursun.</p>
+    <h2>Kahve falı sembolleri</h2>
+    <p>Sitede {len(d['semboller'])} sembolün sayfası var. Her birinin fincanda nasıl göründüğünü ve ne anlama gelebileceğini sembolün sayfasında bulursun.</p>
     <div class="cards">
 {kartlar}
     </div>
@@ -167,7 +167,8 @@ def sayfa(d: dict) -> str:
 </main>
 
 <footer>
-  <a href="/gizlilik/">Gizlilik Politikası</a> · <a href="/kosullar/">Kullanım Koşulları</a> · <a href="/hesap-silme/">Hesap silme</a>
+  <a href="/semboller/">Kahve falı sembolleri</a> · <a href="/rehber/kahve-fali-nasil-bakilir/">Kahve falı nasıl bakılır?</a>
+  <br><a href="/gizlilik/">Gizlilik Politikası</a> · <a href="/kosullar/">Kullanım Koşulları</a> · <a href="/hesap-silme/">Hesap silme</a>
   <br>&copy; 2026 Fincan Atlası
 </footer>
 <script>

@@ -17,7 +17,7 @@
 
 <main>
 <h1>Gizlilik Politikası</h1>
-<p class="meta">KVKK aydınlatma metni dahildir · Yürürlük tarihi: 10 Ekim 2026 · Son güncelleme: 19 Aralık 2026</p>
+<p class="meta">KVKK aydınlatma metni dahildir · Yürürlük tarihi: 10 Ekim 2026 · Son güncelleme: 27 Aralık 2026</p>
 
 <div class="summary">
   <strong>Kısaca</strong>
@@ -113,6 +113,19 @@
   önemli bir sonuç doğuran otomatik bir karar verilmez.
 </p>
 
+<p id="sohbet">
+  <strong>Yazılı sorular ve sohbetler:</strong> Falına soru sor, Atlas’a sor ve VIP rüya yorumu ve kariyer sohbetlerinde
+  yazdığın soru ya da rüya metni, cevabı hazırlamak için aynı sağlayıcıya (Anthropic) gönderilir; yanında yukarıdaki
+  kişisel bilgilerle aynı bilgiler gider. Doğum tarihinin kendisi gönderilmez.
+</p>
+<p id="dogum-haritasi">
+  <strong>Doğum haritası:</strong> haritanı çizmek için girdiğin doğum tarihi, isteğe bağlı doğum saati ve doğum yerin
+  (seçtiğin şehir ve koordinatları) sunucumuzda saklanır ve gezegen konumları sunucumuzda hesaplanır. Doğum yerini
+  aramak için yazdığın şehir adı hiçbir dış servise gönderilmez; şehir listesi sunucumuzdadır (şehir verisi: GeoNames, geonames.org, CC BY 4.0).
+  Kapsamlı raporu istediğinde Anthropic’e yalnızca hesaplanan gezegen ve ev konumları ile görünen adının ilk kelimesi
+  gönderilir; doğum tarihin, saatin ve yerin gönderilmez. Doğum bilgilerini istediğin zaman değiştirebilirsin.
+</p>
+
 <h2 id="paylasim">5. Paylaşım, arkadaşlar ve görünürlük</h2>
 <ul>
   <li>Yorumların varsayılan olarak yalnızca sana görünür.</li>
@@ -127,7 +140,7 @@
 <table>
   <tr><th>Sağlayıcı</th><th>Ne için</th><th>Konum</th></tr>
   <tr><td>Supabase</td><td>Veritabanı, dosya depolama, giriş ve sunucu işlevleri</td><td>AB (Frankfurt, Almanya)</td></tr>
-  <tr><td>Anthropic</td><td>Fincan ve (açık rızayla) el fotoğrafının yapay zekâ ile analizi</td><td>ABD</td></tr>
+  <tr><td>Anthropic</td><td>Fincan ve (açık rızayla) el fotoğrafının yapay zekâ ile analizi; yazılı sorulara, sohbetlere ve doğum haritası raporuna cevap</td><td>ABD</td></tr>
   <tr><td>Twilio</td><td>SMS ile giriş kodunun telefonuna gönderilmesi (telefon numarası)</td><td>ABD</td></tr>
   <tr><td>Apple, Google</td><td>“Apple / Google ile devam et” girişi, uygulama içi satın alma, bildirim iletimi (Apple Push, Firebase Cloud Messaging)</td><td>ABD</td></tr>
   <tr><td>Expo (650 Industries)</td><td>Bildirimlerin cihazına iletilmesi (bildirim anahtarı ve bildirim metni), uygulama güncellemelerinin dağıtımı</td><td>ABD</td></tr>
@@ -149,6 +162,7 @@
   <li><strong>Fincan fotoğrafları:</strong> yüklendikten sonra en fazla <strong>365 gün</strong>. Süre dolunca otomatik silinir. Yorum metni ve semboller geçmişinde kalır; fotoğrafı silinmiş yorumda bu durum belirtilir. Bir yorumu kendin silersen yorum geçmişinden kalkar, paylaşımları iptal edilir ve fotoğrafları bir saat içinde kalıcı olarak silinir.</li>
   <li><strong>El fotoğrafları:</strong> yüklendikten sonra en fazla <strong>30 gün</strong>; süre dolunca otomatik silinir. El falı rızanı geri alırsan bir saat içinde silinir. Yorum metni geçmişinde kalır.</li>
   <li><strong>Hesap verileri ve fal bilgileri:</strong> hesabın açık olduğu sürece. Fal bilgilerini Profil’den istediğin zaman değiştirebilirsin.</li>
+  <li><strong>Doğum haritası:</strong> doğum bilgilerin, haritan ve raporun hesabın açık olduğu sürece; bilgileri değiştirdiğinde önceki harita ve rapor silinir, hesabını sildiğinde hepsi silinir.</li>
   <li><strong>Mesaj kutusu ve hatırlatma kayıtları:</strong> hesabın açık olduğu sürece; hesabını sildiğinde birlikte silinir.</li>
   <li><strong>Hesabını sildiğinde:</strong> profilin, fotoğrafların, yorumların, hakların, arkadaşlıkların ve paylaşımların hemen silinir. Silme isteğini başlatıp doğrulamayı tamamlamazsan hesabın 7 gün sonra kendiliğinden silinir; bu sürede uygulamaya girip vazgeçebilirsin.</li>
   <li><strong>Kullanım verisi (izinle):</strong> Google Analytics’te olay ayrıntıları 2 ay, kullanıcı düzeyindeki veriler en fazla 14 ay saklanır; sonra otomatik silinir. İzni geri aldığında yeni veri gönderilmez.</li>

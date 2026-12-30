@@ -125,7 +125,7 @@
       "bolum": "self_note",
       "anlam": "Kendi alanına ve bağımsızlığına biraz daha özen göstermek iyi gelebilir.",
       "gorunum": "İki sivri kulak ve kıvrık kuyruk benzeri telve izi",
-      "uygulamada_canli": false
+      "analizde": false
     },
     {
       "slug": "kopek",
@@ -135,7 +135,7 @@
       "bolum": "relationships",
       "anlam": "Yanında olan dostlarının değerini daha çok hissedebilirsin.",
       "gorunum": "Sarkık kulaklı baş ve dört bacak benzeri koyu küme",
-      "uygulamada_canli": false
+      "analizde": false
     },
     {
       "slug": "at",
@@ -145,7 +145,7 @@
       "bolum": "near_term",
       "anlam": "Bir süredir beklettiğin bir işi hızlandırma isteği duyabilirsin.",
       "gorunum": "Uzun boyunlu, yeleli ve koşar duruşlu telve şekli",
-      "uygulamada_canli": false
+      "analizde": false
     },
     {
       "slug": "yilan",
@@ -155,7 +155,7 @@
       "bolum": "self_note",
       "anlam": "Artık sana uymayan bir alışkanlığı bırakıp yenilenme isteği öne çıkabilir.",
       "gorunum": "Kıvrılarak uzanan, ucu hafif kalın ince telve izi",
-      "uygulamada_canli": false
+      "analizde": false
     },
     {
       "slug": "deve",
@@ -165,7 +165,7 @@
       "bolum": "work_money",
       "anlam": "Uzun soluklu bir hedefte sabır ve dayanıklılığın sana yol gösterebilir.",
       "gorunum": "Sırtında bir ya da iki tümsek olan uzun bacaklı şekil",
-      "uygulamada_canli": false
+      "analizde": false
     },
     {
       "slug": "goz",
@@ -175,7 +175,68 @@
       "bolum": "general_energy",
       "anlam": "Gözden kaçırdığın küçük ayrıntılara dikkat etmek sana yeni bir bakış açısı kazandırabilir.",
       "gorunum": "Ortasında koyu bir nokta olan badem biçimli açık alan",
-      "uygulamada_canli": false
+      "analizde": false
+    },
+    {
+      "slug": "kaplumbaga",
+      "label": "turtle",
+      "ad": "Kaplumbağa",
+      "glyph": "🐢",
+      "bolum": "work_money",
+      "anlam": "Yavaş ama istikrarlı ilerlemek bu dönemde sana daha uygun olabilir.",
+      "gorunum": "Kubbe biçimli kabuk ve öne uzanan küçük baş",
+      "analizde": false
+    },
+    {
+      "slug": "fil",
+      "label": "elephant",
+      "ad": "Fil",
+      "glyph": "🐘",
+      "bolum": "relationships",
+      "anlam": "Uzun süredir tanıdığın biriyle bağın güçlenebilir.",
+      "gorunum": "İri gövde, büyük kulak ve aşağı sarkan hortum",
+      "analizde": false
+    },
+    {
+      "slug": "aslan",
+      "label": "lion",
+      "ad": "Aslan",
+      "glyph": "🦁",
+      "bolum": "work_money",
+      "anlam": "Kendine güvenip söz alma cesareti duyabilirsin.",
+      "gorunum": "Kabarık yele çevrili baş ve güçlü gövde",
+      "analizde": false
+    },
+    {
+      "slug": "tavsan",
+      "label": "rabbit",
+      "ad": "Tavşan",
+      "glyph": "🐇",
+      "bolum": "near_term",
+      "anlam": "Bir fırsatı fark edip hızla değerlendirme isteği duyabilirsin.",
+      "gorunum": "İki uzun dik kulaklı küçük yuvarlak şekil",
+      "analizde": false
+    },
+    {
+      "slug": "kelebek",
+      "label": "butterfly",
+      "ad": "Kelebek",
+      "glyph": "🦋",
+      "bolum": "general_energy",
+      "anlam": "Küçük bir değişim hayatına hafiflik ve renk katabilir.",
+      "gorunum": "Ortada ince gövde, iki yanda simetrik kanatlar",
+      "analizde": false
+    },
+    {
+      "slug": "insan",
+      "label": "person",
+      "ad": "İnsan",
+      "glyph": "🧍",
+      "bolum": "relationships",
+      "anlam": "Hayatında önemli bir yeri olan biri bu dönem daha çok aklına gelebilir.",
+      "gorunum": "Başı ve gövdesi seçilebilen dikey figür",
+      "analizde": false
     }
-  ]
+  ],
+  "kaynak_rehber": "fincan-atlasi app/supabase/functions/_shared/symbol-guide.ts (uygulamanın Sembol rehberi ekranı, origin/main 75923de, okundu 2026-12-30); analizde:false = yalnız rehberde, fincan analizinin 12 sembolünde yok"
 }
