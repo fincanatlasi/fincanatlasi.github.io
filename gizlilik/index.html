@@ -120,6 +120,14 @@
   yazdığın soru ya da rüya metni, cevabı hazırlamak için aynı sağlayıcıya (Anthropic) gönderilir; yanında yukarıdaki
   kişisel bilgilerle aynı bilgiler gider. Doğum tarihinin kendisi gönderilmez.
 </p>
+
+<p id="sesli-okuma">
+  <strong>Sesli okuma (Premium):</strong> “Dinle” düğmesine bastığında okunacak metin (falın yorumu ya da doğum haritası
+  raporun) seslendirilmek üzere Google Cloud’un metin okuma hizmetine gönderilir. Metinde adın geçiyorsa o da gider;
+  kullanıcı adın, telefonun, e-postan ve fotoğrafların gönderilmez. Ses dosyası sunucumuzda tutulmaz, yalnızca telefonunda
+  saklanır. Sunucumuzda metin değil, yalnızca kaç karakter seslendirildiği sayılır. Düğmeye basmazsan hiçbir metin
+  Google’a gönderilmez.
+</p>
 <p id="dogum-haritasi">
   <strong>Doğum haritası:</strong> haritanı çizmek için girdiğin doğum tarihi, isteğe bağlı doğum saati ve doğum yerin
   (seçtiğin şehir ve koordinatları) sunucumuzda saklanır ve gezegen konumları sunucumuzda hesaplanır. Doğum yerini
@@ -147,6 +155,7 @@
   <tr><td>Apple, Google</td><td>“Apple / Google ile devam et” girişi, uygulama içi satın alma, bildirim iletimi (Apple Push, Firebase Cloud Messaging)</td><td>ABD</td></tr>
   <tr><td>Expo (650 Industries)</td><td>Bildirimlerin cihazına iletilmesi (bildirim anahtarı ve bildirim metni), uygulama güncellemelerinin dağıtımı</td><td>ABD</td></tr>
   <tr><td>RevenueCat</td><td>Satın alma ve abonelik doğrulaması</td><td>ABD</td></tr>
+  <tr><td>Google Cloud (Google)</td><td>Premium üyelerde, “Dinle” düğmesine basılınca yorum metninin seslendirilmesi</td><td>ABD veya Google’ın diğer veri merkezleri</td></tr>
   <tr><td>Google AdMob</td><td>Ücretsiz kullanıcılara reklam gösterimi, ödüllü reklamın doğrulanması</td><td>ABD</td></tr>
   <tr><td>Google Analytics for Firebase (Google)</td><td>Kullanım istatistikleri, yalnızca analitik iznini açarsan. İzin kapalıyken uygulama Google’a analitik verisi göndermez</td><td>ABD</td></tr>
   <tr><td>Hata izleme sağlayıcısı</td><td>Uygulama çökmelerinin tespiti</td><td>AB veya ABD</td></tr>
@@ -165,6 +174,7 @@
   <li><strong>El fotoğrafları:</strong> yüklendikten sonra en fazla <strong>30 gün</strong>; süre dolunca otomatik silinir. El falı rızanı geri alırsan bir saat içinde silinir. Yorum metni geçmişinde kalır.</li>
   <li><strong>Hesap verileri ve fal bilgileri:</strong> hesabın açık olduğu sürece. Fal bilgilerini Profil’den istediğin zaman değiştirebilirsin.</li>
   <li><strong>Doğum haritası:</strong> doğum bilgilerin, haritan ve raporun hesabın açık olduğu sürece; bilgileri değiştirdiğinde önceki harita ve rapor silinir, hesabını sildiğinde hepsi silinir.</li>
+  <li><strong>Sesli okuma (Premium):</strong> ses dosyaları telefonunun geçici belleğinde durur, hesabından çıkınca silinir. Seslendirilen karakter sayısı hesabını sildiğinde birlikte silinir.</li>
   <li><strong>Atlas değerlendirmesi:</strong> Atlas hakkında verdiğin oy ve yazdığın not sunucumuzda saklanır; not 90 gün sonra silinir.</li>
   <li><strong>Mesaj kutusu ve hatırlatma kayıtları:</strong> hesabın açık olduğu sürece; hesabını sildiğinde birlikte silinir.</li>
   <li><strong>Hesabını sildiğinde:</strong> profilin, fotoğrafların, yorumların, hakların, arkadaşlıkların ve paylaşımların hemen silinir. Silme isteğini başlatıp doğrulamayı tamamlamazsan hesabın 7 gün sonra kendiliğinden silinir; bu sürede uygulamaya girip vazgeçebilirsin.</li>
