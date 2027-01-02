@@ -220,3 +220,4 @@ section ul li { margin-bottom: 0.35rem; }
 .istek-durum { min-height: 1.4em; margin: 0.6rem 0 0.2rem !important; }
 .istek-not { font-size: 0.8rem; color: var(--cream-dim); margin: 0 !important; }
 [hidden] { display: none !important; }
+.komut { margin: 1rem 0; padding: 0.9rem 1.1rem; border-left: 3px solid var(--orange); border-radius: 0 12px 12px 0; background: rgba(255, 255, 255, 0.05); }
