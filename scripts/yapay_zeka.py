@@ -41,20 +41,12 @@ SEVIYELER = [
     ("Düşük", "%35–54", "Belli belirsiz; yorumda olasılık olarak geçer."),
 ]
 
-KOMUT = (
-    "Sana Türk kahvesi fincanımın içinin ve tabağının fotoğraflarını gönderiyorum. Önce telvede gerçekten gördüğün şekilleri "
-    "listele: her biri için hangi fotoğrafta ve nerede olduğunu, neye benzediğini ve ne kadar emin olduğunu yaz. Emin olmadığın "
-    "şekli uydurma; net bir şey yoksa bunu söyle. Sonra bu şekillerin kahve falı geleneğindeki anlamlarıyla kısa ve sıcak bir yorum "
-    "yaz. Geleceği biliyormuş gibi konuşma; sağlık, para ve hukuk konusunda öğüt verme."
-)
-
-
 def sayfa() -> str:
     url = f"{S.SITE}{YOL}"
     title = "Yapay Zekâ ile Kahve Falı Nasıl Bakılır? · Fincan Atlası"
     h1 = "Yapay zekâ ile kahve falı nasıl bakılır?"
     desc = ("Yapay zekâ kahve falına nasıl bakar? Fotoğrafta neyi arar, ne kadar emin olur, nerede yanılır? "
-            "Fincan Atlası’nın yöntemi ve örnek bir fal komutu.")
+            "Fincan Atlası’nın yöntemi, adım adım.")
     ld_article = {
         "@context": "https://schema.org", "@type": "Article", "headline": h1, "description": desc,
         "inLanguage": "tr", "mainEntityOfPage": url, "image": f"{S.SITE}/assets/og_image.png",
@@ -143,15 +135,8 @@ def sayfa() -> str:
   </section>
 
   <section>
-    <h2>Yapay zekâya kahve falı için ne yazılır?</h2>
-    <p>Fotoğraf okuyabilen genel bir yapay zekâ asistanı kullanıyorsan şu komutla başlayabilirsin:</p>
-    <blockquote class="komut">{E(KOMUT)}</blockquote>
-    <p>Fincanın içini üstten ve iki yandan, tabağı ayrıca çek. Fotoğrafta yüz, belge ya da başka kişiler görünmesin. Fincan Atlası’nda komut yazman gerekmez.</p>
-  </section>
-
-  <section>
     <h2>Fotoğrafların nereye gider?</h2>
-    <p>Fincan Atlası’nda fotoğrafların, sembolleri bulmak ve yorumu yazmak için ABD’deki yapay zekâ sağlayıcımız Anthropic’e gönderilir. Bunun için ilk kahve falından önce açık rızan istenir. Ayrıntılar <a href="/gizlilik/#ai">Gizlilik Politikası</a>’nda.</p>
+    <p>Fincan Atlası’nda fotoğrafların, sembolleri bulmak ve yorumu yazmak için ABD’deki yapay zekâ sağlayıcımız Anthropic’e gönderilir. Bunun için ilk kahve falından önce açık rızan istenir. Fotoğrafta yüz, belge ya da başka kişiler görünmesin. Ayrıntılar <a href="/gizlilik/#ai">Gizlilik Politikası</a>’nda.</p>
   </section>
 
   <section class="how">
