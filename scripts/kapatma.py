@@ -147,6 +147,7 @@ def sayfa() -> str:
     <div class="cards">
 {S.kart("/rehber/kahve-fali-nasil-bakilir/", "telefon", "Kahve falı nasıl bakılır?", "Fincanı fotoğraflamaktan yorumu okumaya adım adım")}
 {S.kart("/semboller/", "liste", "Kahve falı sembolleri", f"{S.toplam(S.veri())} sembol ve anlamları")}
+{S.kart(S.YAPAY_ZEKA_YOLU, "telefon", "Yapay zekâ ile kahve falı", "Neyi arar, ne kadar emin olur, nerede yanılır")}
 {S.kart(S.HAYVAN_YOLU, "at", "Hayvan sembolleri", "Telvedeki şekilleri ve anlamları")}
     </div>
   </section>

@@ -99,6 +99,7 @@ def kucuk(ad: str) -> str:
 HAYVANLAR = ["at", "kus", "balik", "yilan", "kedi", "kopek", "deve", "aslan", "fil", "tavsan", "kaplumbaga", "kelebek", "horoz", "boga", "esek", "domuz", "kopek-baligi", "ayi"]
 HAYVAN_YOLU = "/semboller/hayvanlar/"
 KAPATMA_YOLU = "/rehber/kahve-fali-fincani-nasil-kapatilir/"
+YAPAY_ZEKA_YOLU = "/rehber/yapay-zeka-kahve-fali/"
 TURLER = {"hayvan": "Diğer hayvanlar", "doga": "Doğa ve bitkiler", "esya": "Eşyalar ve yapılar", "sekil": "Şekiller ve izler"}
 
 
@@ -495,6 +496,7 @@ def merkez(d: dict) -> str:
     <div class="cards cards-wide">
 {kart("/rehber/kahve-fali-nasil-bakilir/", "telefon", "Kahve falı nasıl bakılır?", "Fincanı fotoğraflamaktan yorumu okumaya adım adım")}
 {kart(KAPATMA_YOLU, "fincan", "Fincan nasıl kapatılır?", "Kapatma, bekleme süresi ve fincanın tabağa yapışması")}
+{kart(YAPAY_ZEKA_YOLU, "telefon", "Yapay zekâ ile kahve falı", "Fotoğrafta neyi arar, ne kadar emin olur, nerede yanılır")}
 {kart("/rehber/el-fali-nasil-bakilir/", "el", "El falı nasıl bakılır?", "Dört ana çizgi, yerleri ve anlamları")}
     </div>
   </section>

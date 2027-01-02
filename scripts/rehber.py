@@ -164,6 +164,7 @@ def sayfa(d: dict) -> str:
     <h2>Diğer rehberler</h2>
     <div class="cards">
 {S.kart(S.KAPATMA_YOLU, "fincan", "Fincan nasıl kapatılır?", "Bekleme süresi ve fincanın tabağa yapışması")}
+{S.kart(S.YAPAY_ZEKA_YOLU, "telefon", "Yapay zekâ ile kahve falı", "Neyi arar, ne kadar emin olur, nerede yanılır")}
 {S.kart("/rehber/el-fali-nasil-bakilir/", "telefon", "El falı nasıl bakılır?", "Dört ana çizgi, yerleri ve anlamları")}
     </div>
   </section>
