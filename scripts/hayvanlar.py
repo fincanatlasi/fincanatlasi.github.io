@@ -26,7 +26,8 @@ def sayfa(d: dict) -> str:
     url = f"{S.SITE}{YOL}"
     sozluk = {s["slug"]: s for s in d["semboller"]}
     hayvanlar = [sozluk[x] for x in S.HAYVANLAR]
-    n = len(hayvanlar)
+    n = S.hayvan_sayisi(d)
+    digerleri = [x for x in d["liste"] if x["tur"] == "hayvan"]
     adlar = [S.kucuk(s["ad"]) for s in hayvanlar]
     ad_listesi = ", ".join(adlar[:-1]) + " ve " + adlar[-1]
     title = "Kahve Falında Hayvan Sembolleri ve Anlamları · Fincan Atlası"
@@ -59,9 +60,11 @@ def sayfa(d: dict) -> str:
         f'      <tr><th scope="row">{E(s["ad"])}</th><td>{E(s["gorunum"])}</td></tr>' for s in hayvanlar
     )
     anlamlar = "\n".join(S.kart(f"/semboller/{s['slug']}/", s["slug"], s["ad"], s["anlam"]) for s in hayvanlar)
+    diger_tr = "\n".join(
+        f'        <tr><th scope="row">{E(x["ad"])}</th><td>{E(x["anlam"])}</td><td>{E(x["gorunum"])}</td></tr>' for x in digerleri)
     bolum_satirlari = []
     for anahtar, bolum in d["bolumler"].items():
-        uye = [s["ad"] if i == 0 else S.kucuk(s["ad"]) for i, s in enumerate(x for x in hayvanlar if x["bolum"] == anahtar)]
+        uye = [s["ad"] if i == 0 else S.kucuk(s["ad"]) for i, s in enumerate(x for x in hayvanlar + digerleri if x["bolum"] == anahtar)]
         if uye:
             bolum_satirlari.append(f"      <li><strong>{E(bolum)}:</strong> {E(', '.join(uye))}</li>")
     bolumler = "\n".join(bolum_satirlari)
@@ -95,7 +98,7 @@ def sayfa(d: dict) -> str:
 
   <h1><span class="glyph" aria-hidden="true">{S.svg('at')}</span>{E(h1)}</h1>
 
-  <p class="answer"><strong>Kısa cevap:</strong> Kahve falında her hayvanın yorumu farklıdır. Bu sayfada {n} hayvan var: {E(ad_listesi)}. Aşağıda her birinin telvede nasıl göründüğünü ve ne anlama gelebileceğini yan yana bulursun.</p>
+  <p class="answer"><strong>Kısa cevap:</strong> Kahve falında her hayvanın yorumu farklıdır. Bu sayfada {n} hayvan var; en çok merak edilenler {E(ad_listesi)}. Aşağıda her birinin telvede nasıl göründüğünü ve ne anlama gelebileceğini yan yana bulursun.</p>
   <p class="meta-line">Kaynak: Fincan Atlası sembol sözlüğü ve sembol rehberi</p>
 
   <section>
@@ -112,6 +115,16 @@ def sayfa(d: dict) -> str:
       <thead><tr><th scope="col">Hayvan</th><th scope="col">Telvedeki şekli</th></tr></thead>
       <tbody>
 {gorunumler}
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Diğer hayvanlar: kartal, güvercin, baykuş ve daha fazlası</h2>
+    <table class="tips">
+      <thead><tr><th scope="col">Hayvan</th><th scope="col">Ne anlama gelebilir?</th><th scope="col">Telvedeki şekli</th></tr></thead>
+      <tbody>
+{diger_tr}
       </tbody>
     </table>
   </section>
@@ -169,10 +182,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--sitemap", action="store_true")
     a = ap.parse_args()
-    metin = sayfa(S.veri())
-    HEDEF.parent.mkdir(parents=True, exist_ok=True)
-    HEDEF.write_text(metin, encoding="utf-8")
-    print("yazıldı:", HEDEF.relative_to(S.KOK))
+    S.yaz(HEDEF, sayfa(S.veri()))
     if a.sitemap:
         S.sitemap_guncelle([YOL])
         print("sitemap güncellendi")
