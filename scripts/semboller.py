@@ -56,6 +56,7 @@ IKON = {
     "tavsan": '<circle cx="12" cy="16" r="5.5"/><path d="M9.5 11C7 7 7 2.5 8.5 2.5S11 6 11 10.5"/><path d="M14.5 11C17 7 17 2.5 15.5 2.5S13 6 13 10.5"/><path d="M10 15v.5"/><path d="M14 15v.5"/>',
     "kelebek": '<path d="M12 7v12"/><path d="M12 11C9 4 3 4 3 8c0 3 3 5 9 5"/><path d="M12 11c3-7 9-7 9-3 0 3-3 5-9 5"/><path d="M12 13c-5 0-7 2-6 4.5S11 20 12 16"/><path d="M12 13c5 0 7 2 6 4.5S13 20 12 16"/><path d="m12 7-2-3"/><path d="m12 7 2-3"/>',
     "insan": '<circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V15"/><path d="M7 10.5h10"/><path d="m12 15-3.5 6"/><path d="m12 15 3.5 6"/>',
+    "at-nali": '<path d="M7 20H4.5v-2.2C3.5 16 3 14 3 12a9 9 0 0 1 18 0c0 2-.5 4-1.5 5.8V20H17v-3c1-1.5 1.5-3.2 1.5-5a6.5 6.5 0 0 0-13 0c0 1.8.5 3.5 1.5 5Z"/>',
     "el": '<path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
     "liste": '<path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H12v18H4.5A2.5 2.5 0 0 0 2 22.5v-18Z"/><path d="M22 4.5A2.5 2.5 0 0 0 19.5 2H12v18h7.5a2.5 2.5 0 0 1 2.5 2.5v-18Z"/>',
     "telefon": '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
@@ -82,12 +83,12 @@ HAYVAN_YOLU = "/semboller/hayvanlar/"
 # Telvedeki şekli birbirine yakın semboller. Karşılaştırma metni sözlükteki "gorunum" alanlarıdır; yeni anlam yazılmaz.
 BENZER = {
     "kus": ["kelebek", "balik"], "yol": ["yilan", "kopru"], "kalp": ["cicek", "halka"], "anahtar": ["halka", "yol"],
-    "kopru": ["hilal", "dag"], "yildiz": ["cicek", "goz"], "agac": ["insan", "cicek"], "balik": ["kus", "goz"],
-    "dag": ["deve", "kopru"], "hilal": ["kopru", "halka"], "halka": ["goz", "hilal"], "cicek": ["yildiz", "kelebek"],
+    "kopru": ["hilal", "dag", "at-nali"], "yildiz": ["cicek", "goz"], "agac": ["insan", "cicek"], "balik": ["kus", "goz"],
+    "dag": ["deve", "kopru"], "hilal": ["kopru", "halka", "at-nali"], "halka": ["goz", "hilal"], "cicek": ["yildiz", "kelebek"],
     "kedi": ["tavsan", "kopek", "aslan"], "kopek": ["kedi", "aslan", "at"], "at": ["deve", "kopek"],
     "yilan": ["yol", "hilal"], "deve": ["at", "dag", "kaplumbaga"], "goz": ["halka", "balik"],
     "kaplumbaga": ["deve", "balik"], "fil": ["deve", "at"], "aslan": ["kedi", "kopek"], "tavsan": ["kedi", "kopek"],
-    "kelebek": ["kus", "cicek"], "insan": ["agac", "anahtar"],
+    "kelebek": ["kus", "cicek"], "insan": ["agac", "anahtar"], "at-nali": ["hilal", "kopru", "halka"],
 }
 
 
@@ -110,7 +111,9 @@ def ilgili(s: dict, tum: list[dict], adet: int = 5) -> list[dict]:
     sirali = [x for x in tum[i + 1:] + tum[:i] if x["slug"] not in BENZER[s["slug"]]]
     ayni = [x for x in sirali if x["bolum"] == s["bolum"]][:3]
     diger = [x for x in sirali if x["bolum"] != s["bolum"]]
-    return (ayni + diger)[:adet]
+    # Elle verilen ilgili semboller (ör. at → at nalı) öne alınır.
+    once = [x for x in tum if x["slug"] in s.get("ilgili", [])]
+    return (once + [x for x in ayni + diger if x not in once])[:adet]
 
 
 def kart(href: str, ikon: str, baslik: str, metin: str) -> str:
@@ -126,7 +129,7 @@ def sayfa(s: dict, d: dict) -> str:
     ad = s["ad"]
     adk = kucuk(ad)
     url = f"{SITE}/semboller/{s['slug']}/"
-    title = f"Kahve Falında {ad} Görmek Ne Anlama Gelir? · Fincan Atlası"
+    title = f"Kahve Falında {s.get('ad_baslik', ad)} Görmek Ne Anlama Gelir? · Fincan Atlası"
     h1 = f"Kahve falında {adk} görmek ne anlama gelir?"
     anlam_kucuk = s["anlam"][0].lower() + s["anlam"][1:]
     # analizde: false → sembol uygulamanın Sembol rehberinde var, fincan analizinin 12 sembolünde yok.
@@ -178,9 +181,15 @@ def sayfa(s: dict, d: dict) -> str:
         yer = f"{E(ad)}, yorumunda <strong>{E(bolum)}</strong> başlığı altında anlatılır. Fincan Atlası yorumu beş bölümden oluşur: {E(bolum_listesi)}."
     else:
         kaynak = "Fincan Atlası sembol rehberi"
+        if s.get("uygulama_adi"):
+            kaynak += f" (uygulamadaki adı: {s['uygulama_adi']})"
         etiket = "Konu"
         yer_h2 = "Hangi konuyla ilgilidir?"
         yer = f"Fincan Atlası sembol rehberinde {E(adk)} <strong>{E(bolum)}</strong> konusundadır. Rehberdeki semboller beş konuya ayrılır: {E(bolum_listesi)}."
+    # Yalnız rehberde olan sembolde analizin onu bulacağı izlenimi verilmez.
+    analiz_notu = ""
+    if not analizde and s.get("analiz_notu"):
+        analiz_notu = f"\n    <p>Fincan analizi şu an bu sembolü aramıyor. Anlamını uygulamada Profil’deki Sembol rehberi’nde “{E(s.get('uygulama_adi', ad))}” adıyla bulursun.</p>"
     sozluk = {x["slug"]: x for x in d["semboller"]}
     benzerler = [sozluk[x] for x in BENZER[s["slug"]]]
     satirlar = "\n".join(
@@ -250,7 +259,7 @@ def sayfa(s: dict, d: dict) -> str:
   </section>
 
   <section class="how">
-    <h2>{how_baslik}</h2>
+    <h2>{how_baslik}</h2>{analiz_notu}
     <div class="how-grid">
       <ol>
         <li><strong>Fotoğrafları çek.</strong> Fincanın içi üç açıdan, tabağı bir kez. Fotoğraf net değilse uygulama hemen söyler.</li>
@@ -429,6 +438,25 @@ def merkez(d: dict) -> str:
 """
 
 
+def yaz(hedef: Path, metin: str) -> bool:
+    """Sayfayı yazar. Yalnız sembol sayısı değiştiyse eski güncelleme tarihi kalır ve False döner."""
+    def sade(x: str) -> str:
+        return re.sub(r"\b\d+ sembol", "N sembol", re.sub(r'"dateModified": "[^"]+"', "", x))
+
+    degisti = True
+    if hedef.exists():
+        eski = hedef.read_text(encoding="utf-8")
+        if sade(eski) == sade(metin):
+            degisti = False
+            m = re.search(r'"dateModified": "[^"]+"', eski)
+            if m:
+                metin = re.sub(r'"dateModified": "[^"]+"', m.group(0), metin)
+    hedef.parent.mkdir(parents=True, exist_ok=True)
+    hedef.write_text(metin, encoding="utf-8")
+    print("değişti:" if degisti else "yalnız sayı:", hedef.relative_to(KOK))
+    return degisti
+
+
 def sitemap_guncelle(yollar: list[str]) -> None:
     p = KOK / "sitemap.xml"
     t = p.read_text(encoding="utf-8")
@@ -454,15 +482,12 @@ def main() -> None:
     yollar = []
     for s in secili:
         hedef = KOK / "semboller" / s["slug"] / "index.html"
-        hedef.parent.mkdir(parents=True, exist_ok=True)
-        hedef.write_text(sayfa(s, d), encoding="utf-8")
-        yollar.append(f"/semboller/{s['slug']}/")
-        print("yazıldı:", hedef.relative_to(KOK))
+        if yaz(hedef, sayfa(s, d)):
+            yollar.append(f"/semboller/{s['slug']}/")
     if not a.only:
         hedef = KOK / "semboller" / "index.html"
-        hedef.write_text(merkez(d), encoding="utf-8")
-        yollar.insert(0, "/semboller/")
-        print("yazıldı:", hedef.relative_to(KOK))
+        if yaz(hedef, merkez(d)):
+            yollar.insert(0, "/semboller/")
     if a.sitemap:
         sitemap_guncelle(yollar)
         print("sitemap güncellendi:", len(yollar))
