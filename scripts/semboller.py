@@ -56,6 +56,7 @@ IKON = {
     "tavsan": '<circle cx="12" cy="16" r="5.5"/><path d="M9.5 11C7 7 7 2.5 8.5 2.5S11 6 11 10.5"/><path d="M14.5 11C17 7 17 2.5 15.5 2.5S13 6 13 10.5"/><path d="M10 15v.5"/><path d="M14 15v.5"/>',
     "kelebek": '<path d="M12 7v12"/><path d="M12 11C9 4 3 4 3 8c0 3 3 5 9 5"/><path d="M12 11c3-7 9-7 9-3 0 3-3 5-9 5"/><path d="M12 13c-5 0-7 2-6 4.5S11 20 12 16"/><path d="M12 13c5 0 7 2 6 4.5S13 20 12 16"/><path d="m12 7-2-3"/><path d="m12 7 2-3"/>',
     "insan": '<circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V15"/><path d="M7 10.5h10"/><path d="m12 15-3.5 6"/><path d="m12 15 3.5 6"/>',
+    "el": '<path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
     "liste": '<path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H12v18H4.5A2.5 2.5 0 0 0 2 22.5v-18Z"/><path d="M22 4.5A2.5 2.5 0 0 0 19.5 2H12v18h7.5a2.5 2.5 0 0 1 2.5 2.5v-18Z"/>',
     "telefon": '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
 }
@@ -134,6 +135,9 @@ def sayfa(s: dict, d: dict) -> str:
     desc = f"Telvede {adk}: {anlam_kucuk} Fincanda nasıl görünür, {soru}"
     if len(desc) > 160:
         desc = f"Telvede {adk} ne anlama gelir, fincanda nasıl görünür, {soru} Fincan Atlası sembol sözlüğü."
+    # Search Console'da görülen soru kalıbı için elle yazılmış açıklama (anlam yine sözlükten alınır).
+    if s.get("aciklama"):
+        desc = s["aciklama"]
     bolum_listesi = ", ".join(bolumler.values())
 
     ld_article = {
@@ -387,6 +391,7 @@ def merkez(d: dict) -> str:
     <h2>Nasıl bakılır?</h2>
     <div class="cards cards-wide">
 {kart("/rehber/kahve-fali-nasil-bakilir/", "telefon", "Kahve falı nasıl bakılır?", "Fincanı fotoğraflamaktan yorumu okumaya adım adım")}
+{kart("/rehber/el-fali-nasil-bakilir/", "el", "El falı nasıl bakılır?", "Dört ana çizgi, yerleri ve anlamları")}
     </div>
   </section>
 

@@ -140,6 +140,7 @@
     {
       "slug": "at",
       "label": "horse",
+      "aciklama": "Falda at görmek ne demek? Bir süredir beklettiğin bir işi hızlandırma isteği duyabilirsin. Atın telvedeki şekli ve karıştığı semboller.",
       "ad": "At",
       "glyph": "🐎",
       "bolum": "near_term",
