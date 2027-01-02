@@ -14,9 +14,9 @@
   }
 
   var gruplar = Array.prototype.slice.call(document.querySelectorAll('[data-grup]'));
-  var kartlar = Array.prototype.slice.call(document.querySelectorAll('[data-grup] .link-card'));
+  var kartlar = Array.prototype.slice.call(document.querySelectorAll('[data-grup] .link-card, [data-grup] tbody tr'));
   kartlar.forEach(function (k) {
-    k.dataset.ara = sade(k.querySelector('strong').textContent);
+    k.dataset.ara = sade(k.querySelector('strong, th').textContent);
   });
 
   var alan = form.querySelector('[name=sembol]');
@@ -30,14 +30,15 @@
     kartlar.forEach(function (k) {
       var ad = k.dataset.ara;
       // "yılan" → Yılan; "kuşlar", "yılan görmek" → kelime sembol adıyla başlıyorsa da eşleşir
-      var uy = !q || ad.indexOf(q) !== -1 || q.split(' ').some(function (w) {
+      // "kum saati görmek" → iki kelimelik adlar sorgunun başında aranır
+      var uy = !q || ad.indexOf(q) !== -1 || (ad.indexOf(' ') > 0 && q.indexOf(ad) === 0) || q.split(' ').some(function (w) {
         return w === ad || (ad.length >= 3 && w.indexOf(ad) === 0);
       });
       k.hidden = !uy;
       if (uy) bulunan++;
     });
     gruplar.forEach(function (g) {
-      g.hidden = !g.querySelector('.link-card:not([hidden])');
+      g.hidden = !g.querySelector('.link-card:not([hidden]), tbody tr:not([hidden])');
     });
     var bos = q.length >= 2 && bulunan === 0;
     yok.hidden = !bos;

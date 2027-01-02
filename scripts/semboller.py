@@ -57,6 +57,17 @@ IKON = {
     "kelebek": '<path d="M12 7v12"/><path d="M12 11C9 4 3 4 3 8c0 3 3 5 9 5"/><path d="M12 11c3-7 9-7 9-3 0 3-3 5-9 5"/><path d="M12 13c-5 0-7 2-6 4.5S11 20 12 16"/><path d="M12 13c5 0 7 2 6 4.5S13 20 12 16"/><path d="m12 7-2-3"/><path d="m12 7 2-3"/>',
     "insan": '<circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V15"/><path d="M7 10.5h10"/><path d="m12 15-3.5 6"/><path d="m12 15 3.5 6"/>',
     "at-nali": '<path d="M7 20H4.5v-2.2C3.5 16 3 14 3 12a9 9 0 0 1 18 0c0 2-.5 4-1.5 5.8V20H17v-3c1-1.5 1.5-3.2 1.5-5a6.5 6.5 0 0 0-13 0c0 1.8.5 3.5 1.5 5Z"/>',
+    "horoz": '<path d="M7 9V6l1.5 1.2L10 5l1.5 2.2L13 6v4c0 2 1 3 3 3 2.5 0 4-2 4-6 2 5 1 12-6 12H12a6 6 0 0 1-5-6Z"/><path d="m7 9-3 1.5L7 12"/><path d="M10 9.5v.5"/><path d="M12 19v3"/><path d="M15 19v3"/>',
+    "boga": '<path d="M6 9C3.5 9 2.5 7 3 4c1 2.5 3 3 5 3h8c2 0 4-.5 5-3 .5 3-.5 5-3 5"/><path d="M6 8v5c0 4 2.5 8 6 8s6-4 6-8V8"/><path d="M9.5 12v.5"/><path d="M14.5 12v.5"/><path d="M10 17h4"/>',
+    "esek": '<path d="M9 9C7 7 6.5 3 7.5 2c1.5 0 3 3 3 6"/><path d="M15 9c2-2 2.5-6 1.5-7-1.5 0-3 3-3 6"/><path d="M8 9c0 5 1 12 4 12s4-7 4-12c-1-1.3-7-1.3-8 0Z"/><path d="M10.5 12v.5"/><path d="M13.5 12v.5"/><path d="M11 18h2"/>',
+    "domuz": '<path d="M5 9 4 4l5 2"/><path d="m19 9 1-5-5 2"/><circle cx="12" cy="13" r="8"/><ellipse cx="12" cy="15" rx="3.5" ry="2.5"/><path d="M11 15v.2"/><path d="M13 15v.2"/><path d="M8.5 10.500v.5"/><path d="M15.5 10.500v.5"/>',
+    "kopek-baligi": '<path d="M2 14c4-4 8-5 12-5 3 0 6 1.5 8 4-2 2.5-5 4-9 4-4 0-7-1-11-3Z"/><path d="M11 9c0-3 1-5 3-6 0 3 .5 4.5 2 6.3"/><path d="M12 17c0 2-1 3-2.5 4"/><path d="M2 14 1.5 9"/><path d="M2 14l.5 5"/><path d="M18.5 12v.3"/>',
+    "ejderha": '<path d="M3 20c5 1 9-1 8-4s-6-2-6-6 4-6 8-5l4-2v3l4 2-2 2h-4"/><path d="M13 10c2 2 3 4 2 7"/><path d="M15 12c3-1 5 0 7 3-2-.3-3 .2-3.5 2-1-1-2-1-3.5 0"/>',
+    "gelin": '<circle cx="12" cy="5" r="2.5"/><path d="M12 7.500c-2 0-3 1.5-3 4L5 21h14l-4-9.500c0-2.5-1-4-3-4Z"/><path d="M8 4c-2 3-3.5 7-4 11"/><path d="M16 4c2 3 3.5 7 4 11"/>',
+    "melek": '<ellipse cx="12" cy="3" rx="2.5" ry="1"/><circle cx="12" cy="7.5" r="2"/><path d="M12 9.5 8.5 21h7Z"/><path d="M10.5 12C7 8 3 8 2 9c0 4 3 7 7.3 7"/><path d="M13.5 12C17 8 21 8 22 9c0 4-3 7-7.3 7"/>',
+    "gozluk": '<circle cx="6" cy="14" r="4"/><circle cx="18" cy="14" r="4"/><path d="M10 13.500c1.2-1 2.8-1 4 0"/><path d="M2 13 4 6"/><path d="m22 13-2-7"/>',
+    "harf": '<path d="M4 20 12 4l8 16"/><path d="M7 14h10"/>',
+    "rakam": '<path d="M4 9h16"/><path d="M4 15h16"/><path d="M10 3 8 21"/><path d="m16 3-2 18"/>',
     "el": '<path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
     "liste": '<path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H12v18H4.5A2.5 2.5 0 0 0 2 22.5v-18Z"/><path d="M22 4.5A2.5 2.5 0 0 0 19.5 2H12v18h7.5a2.5 2.5 0 0 1 2.5 2.5v-18Z"/>',
     "telefon": '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
@@ -76,19 +87,22 @@ def kucuk(ad: str) -> str:
     return ilk + ad[1:]
 
 
-HAYVANLAR = ["at", "kus", "balik", "yilan", "kedi", "kopek", "deve", "aslan", "fil", "tavsan", "kaplumbaga", "kelebek"]
+HAYVANLAR = ["at", "kus", "balik", "yilan", "kedi", "kopek", "deve", "aslan", "fil", "tavsan", "kaplumbaga", "kelebek", "horoz", "boga", "esek", "domuz", "kopek-baligi"]
 HAYVAN_YOLU = "/semboller/hayvanlar/"
 
 
 # Telvedeki şekli birbirine yakın semboller. Karşılaştırma metni sözlükteki "gorunum" alanlarıdır; yeni anlam yazılmaz.
 BENZER = {
-    "kus": ["kelebek", "balik"], "yol": ["yilan", "kopru"], "kalp": ["cicek", "halka"], "anahtar": ["halka", "yol"],
-    "kopru": ["hilal", "dag", "at-nali"], "yildiz": ["cicek", "goz"], "agac": ["insan", "cicek"], "balik": ["kus", "goz"],
+    "kus": ["kelebek", "balik", "horoz"], "yol": ["yilan", "kopru"], "kalp": ["cicek", "halka"], "anahtar": ["halka", "yol"],
+    "kopru": ["hilal", "dag", "at-nali"], "yildiz": ["cicek", "goz"], "agac": ["insan", "cicek"], "balik": ["kus", "goz", "kopek-baligi"],
     "dag": ["deve", "kopru"], "hilal": ["kopru", "halka", "at-nali"], "halka": ["goz", "hilal"], "cicek": ["yildiz", "kelebek"],
     "kedi": ["tavsan", "kopek", "aslan"], "kopek": ["kedi", "aslan", "at"], "at": ["deve", "kopek"],
-    "yilan": ["yol", "hilal"], "deve": ["at", "dag", "kaplumbaga"], "goz": ["halka", "balik"],
+    "yilan": ["yol", "hilal", "ejderha"], "deve": ["at", "dag", "kaplumbaga"], "goz": ["halka", "balik", "gozluk"],
     "kaplumbaga": ["deve", "balik"], "fil": ["deve", "at"], "aslan": ["kedi", "kopek"], "tavsan": ["kedi", "kopek"],
-    "kelebek": ["kus", "cicek"], "insan": ["agac", "anahtar"], "at-nali": ["hilal", "kopru", "halka"],
+    "kelebek": ["kus", "cicek"], "insan": ["agac", "anahtar", "melek"], "at-nali": ["hilal", "kopru", "halka"],
+    "horoz": ["kus", "aslan"], "boga": ["domuz", "fil"], "esek": ["at", "tavsan"], "domuz": ["boga", "kopek"],
+    "kopek-baligi": ["balik", "yilan"], "ejderha": ["yilan", "kus"], "gelin": ["insan", "melek"],
+    "melek": ["insan", "kelebek", "gelin"], "gozluk": ["goz", "halka"], "harf": ["rakam", "yol"], "rakam": ["harf", "yilan"],
 }
 
 
@@ -103,6 +117,27 @@ def yayin_tarihi(hedef: Path) -> str:
 
 def veri() -> dict:
     return json.loads((KOK / "data" / "semboller.json").read_text(encoding="utf-8"))
+
+
+def toplam(d: dict) -> int:
+    """Sitede anlamı bulunan sembol sayısı: kendi sayfası olanlar + sayfa içi bölümler + /semboller/ tablosu."""
+    return len(d["semboller"]) + sum(len(s.get("ek", [])) for s in d["semboller"]) + len(d.get("liste", []))
+
+
+def ek_bolum(s: dict, d: dict) -> str:
+    """Ana sembolün sayfasında anlatılan yakın sembol (ör. yol → kapalı yol). Ayrı sayfa açılmaz."""
+    out = ""
+    for x in s.get("ek", []):
+        adk = kucuk(x["ad"])
+        out += f"""
+  <section id="{x['capa']}">
+    <h2>{E(x['ad'])} görmek ne anlama gelir?</h2>
+    <p>{E(x['anlam'])}</p>
+    <p><strong>Telvedeki şekli:</strong> {E(x['gorunum'])}.</p>
+    <p>Sembol rehberinde {E(adk)} <strong>{E(d['bolumler'][x['bolum']])}</strong> konusundadır. Fincan analizi şu an {E(adk)} için ayrı bir arama yapmıyor; anlamı uygulamada Profil’deki Sembol rehberi’nde de var.</p>
+  </section>
+"""
+    return out
 
 
 def ilgili(s: dict, tum: list[dict], adet: int = 5) -> list[dict]:
@@ -202,7 +237,7 @@ def sayfa(s: dict, d: dict) -> str:
     )
     if s["slug"] in HAYVANLAR:
         kartlar += "\n" + kart(HAYVAN_YOLU, "at", "Hayvan sembolleri", f"{len(HAYVANLAR)} hayvan yan yana")
-    kartlar += "\n" + kart("/semboller/", "liste", "Tüm semboller", f"{len(d['semboller'])} sembol ve anlamları")
+    kartlar += "\n" + kart("/semboller/", "liste", "Tüm semboller", f"{toplam(d)} sembol ve anlamları")
 
     return f"""<!DOCTYPE html>
 <html lang="tr">
@@ -241,7 +276,7 @@ def sayfa(s: dict, d: dict) -> str:
     <h2>Fincanda nasıl görünür?</h2>
     <p>{E(s['gorunum'])}.{isaret}</p>
   </section>
-
+{ek_bolum(s, d)}
   <section>
     <h2>Hangi şekillerle karışabilir?</h2>
     <p>Fincandaki şekilden emin değilsen ayrıntıları karşılaştır.</p>
@@ -309,7 +344,7 @@ def sayfa(s: dict, d: dict) -> str:
 def merkez(d: dict) -> str:
     bolumler = d["bolumler"]
     url = f"{SITE}/semboller/"
-    n = len(d["semboller"])
+    n = toplam(d)
     title = "Kahve Falı Sembolleri ve Anlamları · Fincan Atlası"
     desc = f"Telvede görülen {n} sembol ve anlamları: kuş, yol, kalp, balık, ağaç ve daha fazlası. Fincan Atlası sembol sözlüğü, eğlence amaçlı."
     gruplar = []
@@ -319,6 +354,23 @@ def merkez(d: dict) -> str:
             continue
         kartlar = "\n".join(kart(f"/semboller/{s['slug']}/", s["slug"], s["ad"], s["anlam"]) for s in uyeler)
         gruplar.append(f'  <section data-grup>\n    <h2>{E(bolum)}</h2>\n    <div class="cards cards-wide">\n{kartlar}\n    </div>\n  </section>')
+    # Kendi sayfası olmayan semboller: bölüm olanlar çapaya bağlanır, öbürleri yalnız burada anlatılır.
+    satir = []
+    for s in d["semboller"]:
+        for x in s.get("ek", []):
+            satir.append((x, f'<a href="/semboller/{s["slug"]}/#{x["capa"]}">{E(x["ad"])}</a>'))
+    satir += [(x, E(x["ad"])) for x in d.get("liste", [])]
+    tr = "\n".join(f'        <tr><th scope="row">{ad}</th><td>{E(x["anlam"])}</td><td>{E(x["gorunum"])}</td></tr>' for x, ad in satir)
+    gruplar.append(f"""  <section data-grup>
+    <h2>Rehberdeki diğer semboller</h2>
+    <p>Bu {len(satir)} sembol uygulamanın Sembol rehberi’nde de var.</p>
+    <table class="tips">
+      <thead><tr><th scope="col">Sembol</th><th scope="col">Ne anlama gelebilir?</th><th scope="col">Telvedeki şekli</th></tr></thead>
+      <tbody>
+{tr}
+      </tbody>
+    </table>
+  </section>""")
     ld_list = {
         "@context": "https://schema.org",
         "@type": "ItemList",
@@ -366,7 +418,7 @@ def merkez(d: dict) -> str:
   <nav class="crumbs" aria-label="Sayfa yolu"><a href="/">Ana sayfa</a> › <span>Semboller</span></nav>
 
   <h1><span class="glyph" aria-hidden="true">{svg('liste')}</span>Kahve falı sembolleri ve anlamları</h1>
-  <p class="lede">Fincan Atlası sembol sözlüğü ve sembol rehberinden {n} sembol, konularına göre. Her birinin fincanda nasıl göründüğünü ve ne anlama gelebileceğini sembolün sayfasında bulursun.</p>
+  <p class="lede">Fincan Atlası sembol sözlüğü ve sembol rehberinden {n} sembol, konularına göre. Her birinin fincanda nasıl göründüğünü ve ne anlama gelebileceğini burada ya da sembolün kendi sayfasında bulursun.</p>
 
   <div class="ara" role="search">
     <label for="sembol-ara">Sembol ara</label>
