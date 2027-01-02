@@ -138,7 +138,7 @@ def sayfa(d: dict) -> str:
   <section>
     <h2>Devamı</h2>
     <div class="cards">
-{S.kart("/semboller/", "liste", "Tüm semboller", f"{len(d['semboller'])} sembol ve anlamları")}
+{S.kart("/semboller/", "liste", "Tüm semboller", f"{S.toplam(d)} sembol ve anlamları")}
 {S.kart("/rehber/kahve-fali-nasil-bakilir/", "telefon", "Kahve falı nasıl bakılır?", "Fotoğrafla adım adım")}
     </div>
   </section>

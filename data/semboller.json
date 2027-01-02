@@ -25,7 +25,19 @@
       "glyph": "↗",
       "bolum": "near_term",
       "anlam": "Önünde düşünmeye değer yeni bir seçenek açılıyor olabilir.",
-      "gorunum": "Çepere doğru uzanan ince, açık renkli iz"
+      "gorunum": "Çepere doğru uzanan ince, açık renkli iz",
+      "ek": [
+        {
+          "label": "closed_road",
+          "ad": "Kapalı yol",
+          "glyph": "🚧",
+          "bolum": "near_term",
+          "anlam": "Bir konuda kısa bir mola verip başka bir yol düşünmek iyi gelebilir.",
+          "gorunum": "Bir telve kümesine varınca kesilen açık renkli iz",
+          "analizde": false,
+          "capa": "kapali-yol"
+        }
+      ]
     },
     {
       "slug": "kalp",
@@ -135,11 +147,25 @@
       "bolum": "relationships",
       "anlam": "Yanında olan dostlarının değerini daha çok hissedebilirsin.",
       "gorunum": "Sarkık kulaklı baş ve dört bacak benzeri koyu küme",
-      "analizde": false
+      "analizde": false,
+      "ek": [
+        {
+          "label": "puppy",
+          "ad": "Yavru köpek",
+          "glyph": "🐶",
+          "bolum": "relationships",
+          "anlam": "Yeni filizlenen bir arkadaşlık ya da ilgini bekleyen biri öne çıkıyor olabilir.",
+          "gorunum": "Küçük, yuvarlak başlı ve kısa bacaklı telve lekesi",
+          "analizde": false,
+          "capa": "yavru-kopek"
+        }
+      ]
     },
     {
       "slug": "at",
-      "ilgili": ["at-nali"],
+      "ilgili": [
+        "at-nali"
+      ],
       "label": "horse",
       "aciklama": "Falda at görmek ne demek? Bir süredir beklettiğin bir işi hızlandırma isteği duyabilirsin. Atın telvedeki şekli ve karıştığı semboller.",
       "ad": "At",
@@ -244,14 +270,305 @@
       "label": "horseshoe",
       "ad": "At nalı",
       "ad_baslik": "At Nalı",
-      "uygulama_adi": "Nal", "analiz_notu": true, "ilgili": ["at"],
+      "uygulama_adi": "Nal",
+      "analiz_notu": true,
+      "ilgili": [
+        "at"
+      ],
       "glyph": "∪",
       "bolum": "general_energy",
       "anlam": "Küçük şans anlarını fark etmek gününü güzelleştirebilir.",
       "gorunum": "U biçiminde kalın telve kavisi",
       "aciklama": "Falda at nalı görmek ne demek? Küçük şans anlarını fark etmek gününü güzelleştirebilir. Nalın telvedeki şekli ve karıştığı semboller.",
       "analizde": false
+    },
+    {
+      "slug": "horoz",
+      "label": "rooster",
+      "ad": "Horoz",
+      "glyph": "🐓",
+      "bolum": "near_term",
+      "anlam": "Güne erken ve hevesle başlamak isteyeceğin bir dönem olabilir.",
+      "gorunum": "İbik gibi tırtıklı baş ve kabarık kuyruk izi",
+      "analizde": false,
+      "analiz_notu": true
+    },
+    {
+      "slug": "boga",
+      "label": "bull",
+      "ad": "Boğa",
+      "glyph": "🐂",
+      "bolum": "work_money",
+      "anlam": "Emek verdiğin bir işte sabrını ve gücünü hatırlamak isteyebilirsin.",
+      "gorunum": "İki kısa boynuzlu, geniş ve koyu gövde",
+      "analizde": false,
+      "analiz_notu": true
+    },
+    {
+      "slug": "esek",
+      "label": "donkey",
+      "ad": "Eşek",
+      "glyph": "🐴",
+      "bolum": "work_money",
+      "anlam": "Üstlendiğin yükün bir kısmını paylaşmak sana iyi gelebilir.",
+      "gorunum": "Uzun kulaklı, başı öne eğik dört ayaklı şekil",
+      "analizde": false,
+      "analiz_notu": true
+    },
+    {
+      "slug": "domuz",
+      "label": "pig",
+      "ad": "Domuz",
+      "glyph": "🐖",
+      "bolum": "work_money",
+      "anlam": "Neye gerçekten ihtiyacın olduğunu gözden geçirmek isteyebilirsin.",
+      "gorunum": "Yuvarlak gövdeli, kısa bacaklı ve küt burunlu şekil",
+      "analizde": false,
+      "analiz_notu": true
+    },
+    {
+      "slug": "kopek-baligi",
+      "label": "shark",
+      "ad": "Köpek balığı",
+      "glyph": "🦈",
+      "bolum": "self_note",
+      "anlam": "Yoğun bir ortamda kendi sakin ritmini korumak isteyebilirsin.",
+      "gorunum": "Sırtında sivri bir yüzgeç olan uzun gövde",
+      "analizde": false,
+      "analiz_notu": true,
+      "ad_baslik": "Köpek Balığı"
+    },
+    {
+      "slug": "ejderha",
+      "label": "dragon",
+      "ad": "Ejderha",
+      "glyph": "🐉",
+      "bolum": "self_note",
+      "anlam": "Gözünde büyüttüğün bir konuya daha cesur bakabileceğini fark edebilirsin.",
+      "gorunum": "Kıvrılan uzun gövde ve kanada benzeyen çıkıntılar",
+      "analizde": false,
+      "analiz_notu": true
+    },
+    {
+      "slug": "gelin",
+      "label": "bride",
+      "ad": "Gelin",
+      "glyph": "👰",
+      "bolum": "relationships",
+      "anlam": "Sevdiklerinle paylaşacağın güzel bir buluşma ya da kutlama gündeme gelebilir.",
+      "gorunum": "Aşağı doğru genişleyen etek ve duvağa benzeyen açık alan",
+      "analizde": false,
+      "analiz_notu": true
+    },
+    {
+      "slug": "melek",
+      "label": "angel",
+      "ad": "Melek",
+      "glyph": "👼",
+      "bolum": "general_energy",
+      "anlam": "Çevrendeki iyi niyeti ve desteği daha çok fark edebilirsin.",
+      "gorunum": "İki yanında kanada benzeyen açık alanlar olan figür",
+      "analizde": false,
+      "analiz_notu": true
+    },
+    {
+      "slug": "gozluk",
+      "label": "glasses",
+      "ad": "Gözlük",
+      "glyph": "👓",
+      "bolum": "self_note",
+      "anlam": "Alıştığın bir konuda daha önce görmediğin bir ayrıntıyı fark edebilirsin.",
+      "gorunum": "İnce bir çizgiyle bağlanan iki yuvarlak",
+      "analizde": false,
+      "analiz_notu": true
+    },
+    {
+      "slug": "harf",
+      "label": "letter_shape",
+      "ad": "Harf",
+      "glyph": "🔤",
+      "bolum": "relationships",
+      "anlam": "Adı bu harfle başlayan biri aklına gelebilir; onu arayıp sormak isteyebilirsin.",
+      "gorunum": "Bir harfi andıran, net kenarlı çizgiler",
+      "analizde": false,
+      "analiz_notu": true
+    },
+    {
+      "slug": "rakam",
+      "label": "number_shape",
+      "ad": "Rakam",
+      "glyph": "🔢",
+      "bolum": "near_term",
+      "anlam": "Senin için anlamı olan bir tarih ya da sayı aklına gelebilir.",
+      "gorunum": "Bir rakamı andıran kısa ve kıvrımlı iz",
+      "analizde": false,
+      "analiz_notu": true
     }
   ],
-  "kaynak_rehber": "fincan-atlasi app/supabase/functions/_shared/symbol-guide.ts (uygulamanın Sembol rehberi ekranı, origin/main 75923de, okundu 2026-12-30); analizde:false = yalnız rehberde, fincan analizinin 12 sembolünde yok"
+  "kaynak_rehber": "fincan-atlasi app/supabase/functions/_shared/symbol-guide.ts (uygulamanın Sembol rehberi ekranı, origin/main 0feb249, okundu 2027-01-02); analizde:false = yalnız rehberde, fincan analizinin 12 sembolünde yok",
+  "liste": [
+    {
+      "label": "fox",
+      "ad": "Tilki",
+      "glyph": "🦊",
+      "bolum": "self_note",
+      "anlam": "Bir konuda acele etmeden, ayrıntılara dikkat ederek ilerlemek isteyebilirsin.",
+      "gorunum": "Sivri kulaklı, uzun ve dolgun kuyruklu şekil",
+      "analizde": false
+    },
+    {
+      "label": "duck",
+      "ad": "Ördek",
+      "glyph": "🦆",
+      "bolum": "general_energy",
+      "anlam": "Dışarıdan sakin görünürken içinde çok şey düşünüyor olabilirsin.",
+      "gorunum": "Su çizgisinin üstünde, yassı gagalı yuvarlak gövde",
+      "analizde": false
+    },
+    {
+      "label": "giraffe",
+      "ad": "Zürafa",
+      "glyph": "🦒",
+      "bolum": "self_note",
+      "anlam": "Bir konuya biraz daha yukarıdan, geniş açıyla bakmak iyi gelebilir.",
+      "gorunum": "Uzun, ince boyunlu ve küçük başlı şekil",
+      "analizde": false
+    },
+    {
+      "label": "sword",
+      "ad": "Kılıç",
+      "glyph": "⚔️",
+      "bolum": "self_note",
+      "anlam": "Kendi sınırlarını nazikçe ama net biçimde anlatmak isteyebilirsin.",
+      "gorunum": "Kısa bir çizgiyle kesilen uzun ve düz iz",
+      "analizde": false
+    },
+    {
+      "label": "mask",
+      "ad": "Maske",
+      "glyph": "🎭",
+      "bolum": "relationships",
+      "anlam": "İçinden geçeni olduğu gibi söylemek bir ilişkide rahatlatıcı olabilir.",
+      "gorunum": "İçinde iki açık boşluk olan oval leke",
+      "analizde": false
+    },
+    {
+      "label": "stone",
+      "ad": "Taş",
+      "glyph": "🪨",
+      "bolum": "work_money",
+      "anlam": "Küçük engelleri tek tek kaldırarak ilerleyebileceğin bir konu olabilir.",
+      "gorunum": "Köşeli kenarlı, küçük ve yoğun telve lekesi",
+      "analizde": false
+    },
+    {
+      "label": "wheel",
+      "ad": "Tekerlek",
+      "glyph": "⊗",
+      "bolum": "near_term",
+      "anlam": "Bir süredir duran bir konu yeniden hareketlenebilir.",
+      "gorunum": "Ortasından çizgiler geçen yuvarlak iz",
+      "analizde": false
+    },
+    {
+      "label": "hourglass",
+      "ad": "Kum saati",
+      "glyph": "⏳",
+      "bolum": "near_term",
+      "anlam": "Kendine biraz zaman tanımak, kararını kolaylaştırabilir.",
+      "gorunum": "Uç uca gelen iki üçgene benzeyen şekil",
+      "analizde": false
+    },
+    {
+      "label": "clover",
+      "ad": "Yonca",
+      "glyph": "🍀",
+      "bolum": "general_energy",
+      "anlam": "Günlük hayattaki küçük güzellikler keyfini yerine getirebilir.",
+      "gorunum": "Kısa bir sapta birleşen üç ya da dört yuvarlak yaprak",
+      "analizde": false
+    },
+    {
+      "label": "fountain",
+      "ad": "Çeşme",
+      "glyph": "⛲",
+      "bolum": "general_energy",
+      "anlam": "Dinlenip tazelenmek için kendine bir mola vermek isteyebilirsin.",
+      "gorunum": "Dik bir gövdeden aşağı süzülen ince izler",
+      "analizde": false
+    },
+    {
+      "label": "caterpillar",
+      "ad": "Tırtıl",
+      "glyph": "🐛",
+      "bolum": "self_note",
+      "anlam": "Yavaş ilerliyor gibi görünse de içinde bir değişim hazırlanıyor olabilir.",
+      "gorunum": "Yan yana dizilmiş küçük yuvarlaklardan oluşan iz",
+      "analizde": false
+    },
+    {
+      "label": "comb",
+      "ad": "Tarak",
+      "glyph": "Ш",
+      "bolum": "general_energy",
+      "anlam": "Dağınık duran bir konuyu düzene koyma isteği duyabilirsin.",
+      "gorunum": "Düz bir çizgiden inen kısa ve eşit aralıklı dişler",
+      "analizde": false
+    },
+    {
+      "label": "pot",
+      "ad": "Tencere",
+      "glyph": "🍲",
+      "bolum": "relationships",
+      "anlam": "Aynı sofrada buluşmak bir yakınınla arandaki bağı ısıtabilir.",
+      "gorunum": "İki yanında küçük kulpları olan geniş ve koyu şekil",
+      "analizde": false
+    },
+    {
+      "label": "jug",
+      "ad": "Testi",
+      "glyph": "🏺",
+      "bolum": "work_money",
+      "anlam": "Biriktirdiğin emeğin ya da bilginin değerini fark edebilirsin.",
+      "gorunum": "Dar boyunlu, karnı geniş ve tek kulplu şekil",
+      "analizde": false
+    },
+    {
+      "label": "bat",
+      "ad": "Yarasa",
+      "glyph": "🦇",
+      "bolum": "self_note",
+      "anlam": "Kararsız kaldığın bir konuda sezgine kulak vermek isteyebilirsin.",
+      "gorunum": "Ortası dar, iki yana açılan dalgalı kenarlı kanatlar",
+      "analizde": false
+    },
+    {
+      "label": "crab",
+      "ad": "Yengeç",
+      "glyph": "🦀",
+      "bolum": "relationships",
+      "anlam": "Duygularını göstermek için kendini güvende hissetmeyi bekliyor olabilirsin.",
+      "gorunum": "Yuvarlak gövdenin önünde açılan iki kıskaç izi",
+      "analizde": false
+    },
+    {
+      "label": "axe",
+      "ad": "Balta",
+      "glyph": "🪓",
+      "bolum": "work_money",
+      "anlam": "Büyük görünen bir işi küçük parçalara bölmek onu kolaylaştırabilir.",
+      "gorunum": "Uzun bir sapın ucunda kama biçimli koyu leke",
+      "analizde": false
+    },
+    {
+      "label": "fly",
+      "ad": "Sinek",
+      "glyph": "🪰",
+      "bolum": "general_energy",
+      "anlam": "Aklını dağıtan küçük şeyleri bir kenara bırakmak isteyebilirsin.",
+      "gorunum": "İki küçük kanadı olan minik ve koyu leke",
+      "analizde": false
+    }
+  ],
+  "liste_notu": "Kendi sayfası olmayan rehber sembolleri; /semboller/ sayfasında tek tabloda gösterilir (arama talebi sayfa açmaya yetmedi, 2027-01-02)."
 }

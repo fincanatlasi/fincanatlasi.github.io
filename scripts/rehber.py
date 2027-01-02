@@ -154,7 +154,7 @@ def sayfa(d: dict) -> str:
 
   <section>
     <h2>Kahve falı sembolleri</h2>
-    <p>Sitede {len(d['semboller'])} sembolün sayfası var. Her birinin fincanda nasıl göründüğünü ve ne anlama gelebileceğini sembolün sayfasında bulursun.</p>
+    <p>Sembol listesinde {S.toplam(d)} sembolün fincanda nasıl göründüğünü ve ne anlama gelebileceğini bulursun.</p>
     <div class="cards">
 {kartlar}
     </div>
